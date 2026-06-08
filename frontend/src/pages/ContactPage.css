@@ -1,0 +1,85 @@
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+}
+
+.contact__info h2,
+.contact__form-wrapper h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 1rem;
+}
+
+.contact__info > .text-muted {
+  margin-bottom: 1rem;
+}
+
+.contact__days {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact__day {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.contact__day.available {
+  background: rgba(76,175,120,0.07);
+  border: 1px solid rgba(76,175,120,0.2);
+}
+
+.contact__day.unavailable {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--color-border);
+  opacity: 0.5;
+}
+
+.contact__day-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.available .contact__day-dot { background: var(--color-success); }
+.unavailable .contact__day-dot { background: var(--color-text-muted); }
+
+.contact__day-status {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.available .contact__day-status { color: var(--color-success); }
+
+.contact__note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.contact__note strong { color: var(--color-text); }
+
+.contact__form-wrapper {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+}
+
+@media (min-width: 900px) {
+  .contact__layout {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
