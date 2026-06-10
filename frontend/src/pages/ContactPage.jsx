@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import './ContactPage.css'
 
 const ContactPage = () => {
-  const [form, setForm] = useState({ first_name: '', last_name: '', email: '', subject: '', message: '' })
+  const [form, setForm] = useState({ first_name: '', last_name: '', email: '', phone: '', subject: '', message: '' })
   const [status, setStatus] = useState(null)
   const [msg, setMsg] = useState('')
   const [loading, setLoading] = useState(false)
@@ -29,7 +29,7 @@ const ContactPage = () => {
       } else {
         setStatus('success')
         setMsg('Message envoyé ! Mathieu vous répondra sous 24h.')
-        setForm({ first_name: '', last_name: '', email: '', subject: '', message: '' })
+        setForm({ first_name: '', last_name: '', email: '', phone: '', subject: '', message: '' })
       }
     } catch {
       setStatus('error')
@@ -115,6 +115,10 @@ const ContactPage = () => {
               <div className="form-group">
                 <label htmlFor="email">Email *</label>
                 <input id="email" name="email" type="email" value={form.email} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <label htmlFor="phone">Téléphone (optionnel)</label>
+                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} />
               </div>
               <div className="form-group">
                 <label htmlFor="subject">Objet</label>

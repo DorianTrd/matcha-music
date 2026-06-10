@@ -1,14 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import './CoursesPage.css'
+
+const allWeekDays = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
 
 const CoursesPage = () => {
   const [form, setForm] = useState({
     first_name: '', last_name: '', email: '', phone: '', message: '', preferred_date: ''
   })
+  const [availableDays, setAvailableDays] = useState(allWeekDays)
   const [status, setStatus] = useState(null)
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/courses/available-days')
+      .then((res) => res.json())
+      .then((data) => {
+        const days = Array.isArray(data?.available_days) && data.available_days.length > 0
+          ? data.available_days
+          : allWeekDays
+        setAvailableDays(days)
+      })
+      .catch(() => setAvailableDays(allWeekDays))
+  }, [])
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -117,8 +132,13 @@ const CoursesPage = () => {
                 <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} />
               </div>
               <div className="form-group">
-                <label htmlFor="preferred_date">Date souhaitée</label>
-                <input id="preferred_date" name="preferred_date" type="date" value={form.preferred_date} onChange={handleChange} />
+                <label htmlFor="preferred_date">Jour de la semaine souhaité</label>
+                <select id="preferred_date" name="preferred_date" value={form.preferred_date} onChange={handleChange}>
+                  <option value="">Choisir un jour...</option>
+                  {availableDays.map((day) => (
+                    <option key={day} value={day}>{day}</option>
+                  ))}
+                </select>
               </div>
               <div className="form-group">
                 <label htmlFor="message">Message (niveau, objectifs...)</label>

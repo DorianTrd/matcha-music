@@ -122,6 +122,9 @@ export const AdminMessages = () => {
                     <div>
                       <strong>{m.first_name} {m.last_name}</strong>
                       <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>{m.email}</span>
+                      {m.phone && (
+                        <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>• {m.phone}</span>
+                      )}
                     </div>
                     <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{new Date(m.created_at).toLocaleDateString('fr-FR')}</span>
                   </div>

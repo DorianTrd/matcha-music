@@ -2,11 +2,11 @@ const supabase = require('../config/supabase')
 
 class ContactService {
   async sendContact(payload) {
-    const { first_name, last_name, email, subject, message } = payload
+    const { first_name, last_name, email, phone, subject, message } = payload
 
     const { error } = await supabase
       .from('contact_messages')
-      .insert([{ first_name, last_name, email, subject, message, read: false }])
+      .insert([{ first_name, last_name, email, phone, subject, message, read: false }])
 
     if (error) {
       throw error

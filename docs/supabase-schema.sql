@@ -48,6 +48,20 @@ CREATE TABLE course_reservations (
 );
 
 -- ============================================
+-- TABLE : course_preferences
+-- Configuration des jours disponibles pour les réservations de cours
+-- ============================================
+CREATE TABLE course_preferences (
+  id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  available_days TEXT[] NOT NULL DEFAULT ARRAY['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO course_preferences (id)
+VALUES (1)
+ON CONFLICT (id) DO NOTHING;
+
+-- ============================================
 -- TABLE : newsletter_subscribers
 -- ============================================
 CREATE TABLE newsletter_subscribers (
@@ -84,6 +98,7 @@ CREATE TABLE contact_messages (
   first_name TEXT NOT NULL,
   last_name TEXT,
   email TEXT NOT NULL,
+  phone TEXT,
   subject TEXT,
   message TEXT NOT NULL,
   read BOOLEAN DEFAULT FALSE,
@@ -97,9 +112,19 @@ CREATE TABLE contact_messages (
 ALTER TABLE admin_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE concerts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE course_reservations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE course_preferences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE course_preferences TO service_role;
+
+CREATE POLICY service_role_all_course_preferences
+  ON course_preferences
+  FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
 
 -- Policies : accès complet via service_role (backend Node.js uniquement)
 -- Le frontend React ne touche JAMAIS Supabase directement

@@ -4,7 +4,7 @@ const contactService = new ContactService()
 
 // POST /api/contact (public)
 const sendContact = async (req, res) => {
-  const { first_name, last_name, email, subject, message } = req.body
+  const { first_name, last_name, email, phone, subject, message } = req.body
 
   if (!first_name || !email || !message) {
     return res.status(400).json({ error: 'Prénom, email et message sont requis.' })
