@@ -39,11 +39,11 @@ const AdminDashboard = () => {
           <div className="admin-sidebar__logo">MATCHA</div>
           <nav className="admin-sidebar__nav">
             <Link to="/admin" className="admin-nav-link active">Dashboard</Link>
-            <Link to="/admin/concerts" className="admin-nav-link">🎵 Concerts</Link>
-            <Link to="/admin/courses" className="admin-nav-link">🎸 Réservations cours</Link>
-            <Link to="/admin/blog" className="admin-nav-link">✍️ Blog</Link>
-            <Link to="/admin/newsletter" className="admin-nav-link">📧 Newsletter</Link>
-            <Link to="/admin/messages" className="admin-nav-link">💬 Messages</Link>
+            <Link to="/admin/concerts" className="admin-nav-link">Concerts</Link>
+            <Link to="/admin/courses" className="admin-nav-link">Réservations cours</Link>
+            <Link to="/admin/blog" className="admin-nav-link">Blog</Link>
+            <Link to="/admin/newsletter" className="admin-nav-link">Newsletter</Link>
+            <Link to="/admin/messages" className="admin-nav-link">Messages</Link>
           </nav>
           <div className="admin-sidebar__footer">
             <span className="admin-user">{admin?.email}</span>

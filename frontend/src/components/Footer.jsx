@@ -29,7 +29,7 @@ const Footer = () => {
 
       <div className="footer__bottom">
         <div className="container">
-          <p>© {new Date().getFullYear()} MATCHA — Mathieu Chapignac. Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} MATCHA. Made by Dorian TARDIEU.</p>
         </div>
       </div>
     </footer>

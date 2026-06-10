@@ -94,7 +94,7 @@ const ContactPage = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="message">Message *</label>
-                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={5} required />
+                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={4} required />
               </div>
               <button type="submit" className="btn btn-primary contact__submit" disabled={loading}>
                 {loading ? 'Envoi...' : 'Envoyer le message'}
@@ -113,11 +113,19 @@ const ContactPage = () => {
               </div>
 
               <div className="contact__note">
-                <p>⏱ Réponse sous <strong>24h</strong> les jours disponibles.</p>
-                <p>📍 Basé en <strong>Savoie &amp; Haute-Savoie</strong></p>
+                <p>Réponse sous <strong>24h</strong> les jours disponibles.</p>
+                <p>Basé en <strong>Savoie &amp; Haute-Savoie</strong></p>
               </div>
             </form>
           </div>
+
+          <aside className="contact__portrait-panel" aria-label="Portrait de Mathieu">
+            <div className="contact__portrait-card">
+              <div className="contact__portrait-image">
+                <span>Photo de Mathieu</span>
+              </div>
+            </div>
+          </aside>
 
         </div>
       </section>
