@@ -9,10 +9,17 @@ const AdminConcerts = () => {
   const [concerts, setConcerts] = useState([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
+  const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState({ title: '', date: '', location: '', city: '', description: '', ticket_url: '', slug: '' })
   const [feedback, setFeedback] = useState(null)
 
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+  const emptyForm = { title: '', date: '', location: '', city: '', description: '', ticket_url: '', slug: '' }
+
+  const resetForm = () => {
+    setForm(emptyForm)
+    setEditingId(null)
+  }
 
   const fetchConcerts = async () => {
     const res = await fetch('/api/concerts/admin/all', { headers })
@@ -32,16 +39,36 @@ const AdminConcerts = () => {
     setForm(updated)
   }
 
+  const openCreateForm = () => {
+    resetForm()
+    setShowForm((prev) => !prev)
+  }
+
+  const openEditForm = (concert) => {
+    setEditingId(concert.id)
+    setForm({
+      title: concert.title || '',
+      date: concert.date ? new Date(concert.date).toISOString().slice(0, 16) : '',
+      location: concert.location || '',
+      city: concert.city || '',
+      description: concert.description || '',
+      ticket_url: concert.ticket_url || '',
+      slug: concert.slug || ''
+    })
+    setShowForm(true)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const res = await fetch('/api/concerts/admin', {
-      method: 'POST', headers, body: JSON.stringify(form)
+    const isEditing = Boolean(editingId)
+    const res = await fetch(isEditing ? `/api/concerts/admin/${editingId}` : '/api/concerts/admin', {
+      method: isEditing ? 'PUT' : 'POST', headers, body: JSON.stringify(form)
     })
     const data = await res.json()
     if (res.ok) {
-      setFeedback({ type: 'success', msg: 'Concert ajouté !' })
+      setFeedback({ type: 'success', msg: isEditing ? 'Concert modifié !' : 'Concert ajouté !' })
       setShowForm(false)
-      setForm({ title: '', date: '', location: '', city: '', description: '', ticket_url: '', slug: '' })
+      resetForm()
       fetchConcerts()
     } else {
       setFeedback({ type: 'error', msg: data.error })
@@ -51,7 +78,13 @@ const AdminConcerts = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Supprimer ce concert ?')) return
     const res = await fetch(`/api/concerts/admin/${id}`, { method: 'DELETE', headers })
-    if (res.ok) fetchConcerts()
+    if (res.ok) {
+      if (editingId === id) {
+        setShowForm(false)
+        resetForm()
+      }
+      fetchConcerts()
+    }
   }
 
   const formatDate = (d) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
@@ -81,7 +114,7 @@ const AdminConcerts = () => {
               <h1>Concerts</h1>
               <p className="text-muted">{concerts.length} concert(s) au total</p>
             </div>
-            <button className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
+            <button className="btn btn-primary" onClick={openCreateForm}>
               {showForm ? 'Annuler' : '+ Ajouter un concert'}
             </button>
           </div>
@@ -92,7 +125,7 @@ const AdminConcerts = () => {
 
           {showForm && (
             <form onSubmit={handleSubmit} style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.5rem', marginBottom: '2rem' }}>
-              <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Nouveau concert</h2>
+              <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>{editingId ? 'Modifier le concert' : 'Nouveau concert'}</h2>
               <div className="form-row">
                 <div className="form-group"><label>Titre *</label><input name="title" value={form.title} onChange={handleChange} required /></div>
                 <div className="form-group"><label>Date & heure *</label><input name="date" type="datetime-local" value={form.date} onChange={handleChange} required /></div>
@@ -106,7 +139,10 @@ const AdminConcerts = () => {
                 <div className="form-group"><label>Lien billetterie</label><input name="ticket_url" value={form.ticket_url} onChange={handleChange} /></div>
                 <div className="form-group"><label>Slug (URL)</label><input name="slug" value={form.slug} onChange={handleChange} required /></div>
               </div>
-              <button type="submit" className="btn btn-primary">Enregistrer</button>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <button type="submit" className="btn btn-primary">{editingId ? 'Mettre à jour' : 'Enregistrer'}</button>
+                <button type="button" className="btn btn-outline" onClick={() => { setShowForm(false); resetForm() }}>Fermer</button>
+              </div>
             </form>
           )}
 
@@ -124,6 +160,7 @@ const AdminConcerts = () => {
                       <td>{c.location}</td>
                       <td>{c.city || '—'}</td>
                       <td>
+                        <button onClick={() => openEditForm(c)} className="btn btn-outline" style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem', marginRight: '0.4rem' }}>Modifier</button>
                         <button onClick={() => handleDelete(c.id)} className="btn btn-danger" style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
                       </td>
                     </tr>

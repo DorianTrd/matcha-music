@@ -26,10 +26,10 @@ class ContactService {
     return data
   }
 
-  async markAsRead(id) {
+  async setReadStatus(id, read) {
     const { data, error } = await supabase
       .from('contact_messages')
-      .update({ read: true })
+      .update({ read })
       .eq('id', id)
       .select()
       .single()

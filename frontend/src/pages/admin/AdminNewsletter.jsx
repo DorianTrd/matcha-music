@@ -87,8 +87,28 @@ export const AdminMessages = () => {
   }, [])
 
   const markRead = async (id) => {
-    await fetch(`/api/contact/admin/messages/${id}/read`, { method: 'PUT', headers })
+    await fetch(`/api/contact/admin/messages/${id}/read`, {
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ read: true })
+    })
     setMessages(prev => prev.map(m => m.id === id ? { ...m, read: true } : m))
+  }
+
+  const markUnread = async (id) => {
+    await fetch(`/api/contact/admin/messages/${id}/read`, {
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ read: false })
+    })
+    setMessages(prev => prev.map(m => m.id === id ? { ...m, read: false } : m))
+  }
+
+  const replyToMessage = (message) => {
+    const subject = encodeURIComponent(`Re: ${message.subject || 'Votre message'}`)
+    const body = encodeURIComponent(`Bonjour ${message.first_name || ''},\n\n`)
+    const mailto = `mailto:${message.email}?subject=${subject}&body=${body}`
+    window.open(mailto, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -130,11 +150,20 @@ export const AdminMessages = () => {
                   </div>
                   {m.subject && <p style={{ fontSize: '0.85rem', color: 'var(--color-accent)', marginBottom: '0.25rem' }}>Objet : {m.subject}</p>}
                   <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 1.7 }}>{m.message}</p>
-                  {!m.read && (
-                    <button onClick={() => markRead(m.id)} className="btn btn-outline" style={{ marginTop: '0.75rem', fontSize: '0.8rem', padding: '0.3rem 0.75rem' }}>
-                      Marquer comme lu
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+                    <button onClick={() => replyToMessage(m)} className="btn btn-primary" style={{ fontSize: '0.8rem', padding: '0.3rem 0.75rem' }}>
+                      Répondre
                     </button>
-                  )}
+                    {m.read ? (
+                      <button onClick={() => markUnread(m.id)} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.3rem 0.75rem' }}>
+                        Marquer non lu
+                      </button>
+                    ) : (
+                      <button onClick={() => markRead(m.id)} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.3rem 0.75rem' }}>
+                        Marquer comme lu
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))}
               {messages.length === 0 && <p className="text-muted">Aucun message</p>}
@@ -152,8 +181,16 @@ export const AdminBlog = () => {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
+  const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState({ title: '', slug: '', content: '', excerpt: '', meta_title: '', meta_description: '', category: '', published: false })
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+
+  const emptyForm = { title: '', slug: '', content: '', excerpt: '', meta_title: '', meta_description: '', category: '', published: false }
+
+  const resetForm = () => {
+    setForm(emptyForm)
+    setEditingId(null)
+  }
 
   const fetchPosts = () => {
     fetch('/api/blog/admin/all', { headers })
@@ -171,10 +208,38 @@ export const AdminBlog = () => {
     setForm(updated)
   }
 
+  const openCreateForm = () => {
+    resetForm()
+    setShowForm((prev) => !prev)
+  }
+
+  const openEditForm = (post) => {
+    setEditingId(post.id)
+    setForm({
+      title: post.title || '',
+      slug: post.slug || '',
+      content: post.content || '',
+      excerpt: post.excerpt || '',
+      meta_title: post.meta_title || '',
+      meta_description: post.meta_description || '',
+      category: post.category || '',
+      published: Boolean(post.published)
+    })
+    setShowForm(true)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const res = await fetch('/api/blog/admin', { method: 'POST', headers, body: JSON.stringify(form) })
-    if (res.ok) { setShowForm(false); fetchPosts() }
+
+    const url = editingId ? `/api/blog/admin/${editingId}` : '/api/blog/admin'
+    const method = editingId ? 'PUT' : 'POST'
+    const res = await fetch(url, { method, headers, body: JSON.stringify(form) })
+
+    if (res.ok) {
+      setShowForm(false)
+      resetForm()
+      fetchPosts()
+    }
   }
 
   const togglePublish = async (post) => {
@@ -187,6 +252,10 @@ export const AdminBlog = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Supprimer cet article ?')) return
     await fetch(`/api/blog/admin/${id}`, { method: 'DELETE', headers })
+    if (editingId === id) {
+      setShowForm(false)
+      resetForm()
+    }
     fetchPosts()
   }
 
@@ -211,12 +280,12 @@ export const AdminBlog = () => {
         <main className="admin-main">
           <div className="admin-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div><h1>Blog</h1><p className="text-muted">{posts.length} article(s)</p></div>
-            <button className="btn btn-primary" onClick={() => setShowForm(!showForm)}>{showForm ? 'Annuler' : '+ Nouvel article'}</button>
+            <button className="btn btn-primary" onClick={openCreateForm}>{showForm ? 'Annuler' : '+ Nouvel article'}</button>
           </div>
 
           {showForm && (
             <form onSubmit={handleSubmit} style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.5rem', marginBottom: '2rem' }}>
-              <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Nouvel article</h2>
+              <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>{editingId ? 'Modifier l’article' : 'Nouvel article'}</h2>
               <div className="form-group"><label>Titre *</label><input name="title" value={form.title} onChange={handleChange} required /></div>
               <div className="form-row">
                 <div className="form-group"><label>Slug (URL)</label><input name="slug" value={form.slug} onChange={handleChange} /></div>
@@ -240,7 +309,10 @@ export const AdminBlog = () => {
                 <input type="checkbox" name="published" checked={form.published} onChange={handleChange} />
                 Publier immédiatement
               </label>
-              <button type="submit" className="btn btn-primary">Enregistrer</button>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <button type="submit" className="btn btn-primary">{editingId ? 'Mettre à jour' : 'Enregistrer'}</button>
+                <button type="button" className="btn btn-outline" onClick={() => { setShowForm(false); resetForm() }}>Fermer</button>
+              </div>
             </form>
           )}
 
@@ -256,6 +328,7 @@ export const AdminBlog = () => {
                       <td><span className={`badge ${p.published ? 'badge-confirmed' : 'badge-pending'}`}>{p.published ? 'Publié' : 'Brouillon'}</span></td>
                       <td>{p.published_at ? new Date(p.published_at).toLocaleDateString('fr-FR') : '—'}</td>
                       <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                        <button onClick={() => openEditForm(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Modifier</button>
                         <button onClick={() => togglePublish(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>{p.published ? 'Dépublier' : 'Publier'}</button>
                         <button onClick={() => handleDelete(p.id)} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
                       </td>

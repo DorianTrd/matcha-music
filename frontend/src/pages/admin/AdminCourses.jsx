@@ -73,6 +73,13 @@ const AdminCourses = () => {
     setReservations(prev => prev.map(r => r.id === id ? { ...r, status } : r))
   }
 
+  const replyToReservation = (reservation) => {
+    const subject = encodeURIComponent('Réponse à votre demande de cours')
+    const body = encodeURIComponent(`Bonjour ${reservation.first_name || ''},\n\n`)
+    const mailto = `mailto:${reservation.email}?subject=${subject}&body=${body}`
+    window.open(mailto, '_blank', 'noopener,noreferrer')
+  }
+
   const getPreferredDayLabel = (value) => {
     if (!value) return '—'
 
@@ -154,12 +161,10 @@ const AdminCourses = () => {
                       <td>{getPreferredDayLabel(r.preferred_date)}</td>
                       <td><span className={`badge badge-${r.status}`}>{statusLabel[r.status]}</span></td>
                       <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                        {r.status === 'pending' && (
-                          <>
-                            <button onClick={() => updateStatus(r.id, 'confirmed')} className="btn btn-primary" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Confirmer</button>
-                            <button onClick={() => updateStatus(r.id, 'cancelled')} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Annuler</button>
-                          </>
-                        )}
+                        <button onClick={() => replyToReservation(r)} className="btn btn-primary" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Répondre</button>
+                        <button onClick={() => updateStatus(r.id, r.status === 'confirmed' ? 'pending' : 'confirmed')} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>
+                          {r.status === 'confirmed' ? 'Remettre en attente' : 'Marquer confirmé'}
+                        </button>
                       </td>
                     </tr>
                   ))}

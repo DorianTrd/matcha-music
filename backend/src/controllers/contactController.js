@@ -30,16 +30,21 @@ const getMessages = async (req, res) => {
   }
 }
 
-// PUT /api/admin/contact/:id/read — marquer comme lu (admin)
-const markAsRead = async (req, res) => {
+// PUT /api/admin/contact/:id/read — marquer lu ou non lu (admin)
+const updateReadStatus = async (req, res) => {
   const { id } = req.params
+  const { read } = req.body
+
+  if (typeof read !== 'boolean') {
+    return res.status(400).json({ error: 'Statut de lecture invalide.' })
+  }
 
   try {
-    const data = await contactService.markAsRead(id)
+    const data = await contactService.setReadStatus(id, read)
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
   }
 }
 
-module.exports = { sendContact, getMessages, markAsRead }
+module.exports = { sendContact, getMessages, updateReadStatus }
