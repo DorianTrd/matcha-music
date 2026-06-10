@@ -57,44 +57,6 @@ const ContactPage = () => {
       <section className="section">
         <div className="container contact__layout">
 
-          {/* Infos */}
-          <div className="contact__info">
-            <h2>Disponibilités</h2>
-            <p className="text-muted">Mathieu répond aux messages les jours suivants :</p>
-
-            <div className="contact__days">
-              {[
-                { day: 'Lundi', available: true },
-                { day: 'Mardi', available: false },
-                { day: 'Mercredi', available: true },
-                { day: 'Jeudi', available: false },
-                { day: 'Vendredi', available: true },
-                { day: 'Samedi', available: true },
-                { day: 'Dimanche', available: false },
-              ].map(({ day, available }) => (
-                <div key={day} className={`contact__day ${available ? 'available' : 'unavailable'}`}>
-                  <span className="contact__day-dot" />
-                  <span>{day}</span>
-                  <span className="contact__day-status">{available ? 'Disponible' : 'Repos'}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="contact__note">
-              <p>⏱ Réponse sous <strong>24h</strong> les jours disponibles.</p>
-              <p>📍 Basé en <strong>Savoie & Haute-Savoie</strong></p>
-            </div>
-
-            <div className="contact__socials">
-              <p className="text-muted" style={{ marginBottom: '0.75rem' }}>Retrouvez MATCHA sur les réseaux :</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <a href="https://www.instagram.com/matcha" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '0.4rem 0.75rem' }}>Instagram</a>
-                <a href="https://www.youtube.com/@matcha" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '0.4rem 0.75rem' }}>YouTube</a>
-                <a href="https://open.spotify.com/artist/matcha" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ fontSize: '0.85rem', padding: '0.4rem 0.75rem' }}>Spotify</a>
-              </div>
-            </div>
-          </div>
-
           {/* Formulaire */}
           <div className="contact__form-wrapper">
             <h2>Envoyer un message</h2>
@@ -134,9 +96,26 @@ const ContactPage = () => {
                 <label htmlFor="message">Message *</label>
                 <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={5} required />
               </div>
-              <button type="submit" className="btn btn-primary" disabled={loading} style={{ width: '100%' }}>
+              <button type="submit" className="btn btn-primary contact__submit" disabled={loading}>
                 {loading ? 'Envoi...' : 'Envoyer le message'}
               </button>
+
+              <div className="contact__socials">
+                <p className="text-muted">Ou me contacter sur Instagram :</p>
+                <a
+                  href="https://www.instagram.com/matchaoff"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline contact__instagram-btn"
+                >
+                  Instagram
+                </a>
+              </div>
+
+              <div className="contact__note">
+                <p>⏱ Réponse sous <strong>24h</strong> les jours disponibles.</p>
+                <p>📍 Basé en <strong>Savoie &amp; Haute-Savoie</strong></p>
+              </div>
             </form>
           </div>
 

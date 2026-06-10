@@ -1,6 +1,15 @@
 const supabase = require('../config/supabase')
 
 class BlogService {
+  buildExcerpt(content) {
+    if (!content) {
+      return null
+    }
+
+    const plainText = content.replace(/\s+/g, ' ').trim()
+    return plainText.length > 160 ? `${plainText.slice(0, 157)}...` : plainText
+  }
+
   async getPosts() {
     const { data, error } = await supabase
       .from('blog_posts')
@@ -44,10 +53,8 @@ class BlogService {
   }
 
   async createPost(payload) {
-    const {
-      title, slug, content, excerpt,
-      meta_title, meta_description, category, published
-    } = payload
+    const { title, slug, content, excerpt, meta_title, meta_description, category, published } = payload
+    const generatedExcerpt = excerpt || this.buildExcerpt(content)
 
     const { data, error } = await supabase
       .from('blog_posts')
@@ -55,9 +62,9 @@ class BlogService {
         title,
         slug,
         content,
-        excerpt,
+        excerpt: generatedExcerpt,
         meta_title: meta_title || title,
-        meta_description: meta_description || excerpt,
+        meta_description: meta_description || generatedExcerpt,
         category,
         published: published || false,
         published_at: published ? new Date().toISOString() : null
@@ -74,6 +81,18 @@ class BlogService {
 
   async updatePost(id, updates) {
     const nextUpdates = { ...updates }
+
+    if (!nextUpdates.excerpt && nextUpdates.content) {
+      nextUpdates.excerpt = this.buildExcerpt(nextUpdates.content)
+    }
+
+    if (!nextUpdates.meta_title && nextUpdates.title) {
+      nextUpdates.meta_title = nextUpdates.title
+    }
+
+    if (!nextUpdates.meta_description && nextUpdates.excerpt) {
+      nextUpdates.meta_description = nextUpdates.excerpt
+    }
 
     if (nextUpdates.published && !nextUpdates.published_at) {
       nextUpdates.published_at = new Date().toISOString()

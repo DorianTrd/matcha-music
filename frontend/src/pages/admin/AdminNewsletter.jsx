@@ -182,10 +182,10 @@ export const AdminBlog = () => {
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState(null)
-  const [form, setForm] = useState({ title: '', slug: '', content: '', excerpt: '', meta_title: '', meta_description: '', category: '', published: false })
+  const [form, setForm] = useState({ title: '', slug: '', content: '', category: '', published: false })
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
-  const emptyForm = { title: '', slug: '', content: '', excerpt: '', meta_title: '', meta_description: '', category: '', published: false }
+  const emptyForm = { title: '', slug: '', content: '', category: '', published: false }
 
   const resetForm = () => {
     setForm(emptyForm)
@@ -219,9 +219,6 @@ export const AdminBlog = () => {
       title: post.title || '',
       slug: post.slug || '',
       content: post.content || '',
-      excerpt: post.excerpt || '',
-      meta_title: post.meta_title || '',
-      meta_description: post.meta_description || '',
       category: post.category || '',
       published: Boolean(post.published)
     })
@@ -299,12 +296,7 @@ export const AdminBlog = () => {
                   </select>
                 </div>
               </div>
-              <div className="form-group"><label>Résumé (excerpt)</label><textarea name="excerpt" value={form.excerpt} onChange={handleChange} rows={2} /></div>
               <div className="form-group"><label>Contenu *</label><textarea name="content" value={form.content} onChange={handleChange} rows={8} required /></div>
-              <div className="form-row">
-                <div className="form-group"><label>Meta title (SEO)</label><input name="meta_title" value={form.meta_title} onChange={handleChange} /></div>
-                <div className="form-group"><label>Meta description (SEO)</label><input name="meta_description" value={form.meta_description} onChange={handleChange} /></div>
-              </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', marginBottom: '1rem' }}>
                 <input type="checkbox" name="published" checked={form.published} onChange={handleChange} />
                 Publier immédiatement

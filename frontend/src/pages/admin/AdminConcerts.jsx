@@ -136,7 +136,7 @@ const AdminConcerts = () => {
               </div>
               <div className="form-group"><label>Description</label><textarea name="description" value={form.description} onChange={handleChange} rows={2} /></div>
               <div className="form-row">
-                <div className="form-group"><label>Lien billetterie</label><input name="ticket_url" value={form.ticket_url} onChange={handleChange} /></div>
+                <div className="form-group"><label>Lien vers le site internet du lieu du concert</label><input name="ticket_url" value={form.ticket_url} onChange={handleChange} /></div>
                 <div className="form-group"><label>Slug (URL)</label><input name="slug" value={form.slug} onChange={handleChange} required /></div>
               </div>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>

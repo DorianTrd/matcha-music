@@ -70,7 +70,7 @@ const ConcertsPage = () => {
                   {concert.ticket_url && (
                     <div className="concert-card__action">
                       <a href={concert.ticket_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                        Billets
+                        Voir le lieu
                       </a>
                     </div>
                   )}
