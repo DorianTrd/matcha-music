@@ -1,14 +1,11 @@
-const supabase = require('../config/supabase')
+const CoursesService = require('../services/coursesService')
+
+const coursesService = new CoursesService()
 
 // GET /api/courses/reservations — toutes les réservations (admin)
 const getReservations = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('course_reservations')
-      .select('*')
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
+    const data = await coursesService.getReservations()
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -24,21 +21,7 @@ const createReservation = async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
-      .from('course_reservations')
-      .insert([{
-        first_name,
-        last_name,
-        email,
-        phone,
-        message,
-        preferred_date,
-        status: 'pending'
-      }])
-      .select()
-      .single()
-
-    if (error) throw error
+    const data = await coursesService.createReservation(req.body)
     return res.status(201).json({ message: 'Demande de réservation envoyée.', data })
   } catch (err) {
     console.error('Erreur createReservation:', err)
@@ -57,14 +40,7 @@ const updateReservationStatus = async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
-      .from('course_reservations')
-      .update({ status })
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) throw error
+    const data = await coursesService.updateReservationStatus(id, status)
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -76,12 +52,7 @@ const deleteReservation = async (req, res) => {
   const { id } = req.params
 
   try {
-    const { error } = await supabase
-      .from('course_reservations')
-      .delete()
-      .eq('id', id)
-
-    if (error) throw error
+    await coursesService.deleteReservation(id)
     return res.status(200).json({ message: 'Réservation supprimée.' })
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })

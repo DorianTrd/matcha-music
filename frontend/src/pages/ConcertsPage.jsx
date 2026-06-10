@@ -10,7 +10,7 @@ const ConcertsPage = () => {
   useEffect(() => {
     fetch('/api/concerts')
       .then(res => res.json())
-      .then(data => { setConcerts(data); setLoading(false) })
+      .then(data => { setConcerts(Array.isArray(data) ? data : []); setLoading(false) })
       .catch(() => { setError('Impossible de charger les concerts.'); setLoading(false) })
   }, [])
 

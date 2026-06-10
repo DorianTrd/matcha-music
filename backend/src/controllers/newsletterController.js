@@ -1,4 +1,6 @@
-const supabase = require('../config/supabase')
+const NewsletterService = require('../services/newsletterService')
+
+const newsletterService = new NewsletterService()
 
 // POST /api/newsletter/subscribe (public)
 const subscribe = async (req, res) => {
@@ -9,34 +11,8 @@ const subscribe = async (req, res) => {
   }
 
   try {
-    // Vérifier si déjà inscrit
-    const { data: existing } = await supabase
-      .from('newsletter_subscribers')
-      .select('id, active')
-      .eq('email', email.toLowerCase())
-      .single()
-
-    if (existing) {
-      if (existing.active) {
-        return res.status(409).json({ error: 'Cet email est déjà inscrit.' })
-      } else {
-        // Réactiver l'abonnement
-        await supabase
-          .from('newsletter_subscribers')
-          .update({ active: true })
-          .eq('id', existing.id)
-        return res.status(200).json({ message: 'Abonnement réactivé avec succès.' })
-      }
-    }
-
-    const { data, error } = await supabase
-      .from('newsletter_subscribers')
-      .insert([{ email: email.toLowerCase(), first_name, active: true }])
-      .select()
-      .single()
-
-    if (error) throw error
-    return res.status(201).json({ message: 'Inscription réussie !', data })
+    const result = await newsletterService.subscribe(email, first_name)
+    return res.status(result.status).json(result.body)
   } catch (err) {
     console.error('Erreur subscribe:', err)
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -52,13 +28,8 @@ const unsubscribe = async (req, res) => {
   }
 
   try {
-    const { error } = await supabase
-      .from('newsletter_subscribers')
-      .update({ active: false })
-      .eq('email', email.toLowerCase())
-
-    if (error) throw error
-    return res.status(200).json({ message: 'Désinscription effectuée.' })
+    const result = await newsletterService.unsubscribe(email)
+    return res.status(result.status).json(result.body)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
   }
@@ -67,13 +38,7 @@ const unsubscribe = async (req, res) => {
 // GET /api/admin/newsletter — liste des abonnés (admin)
 const getSubscribers = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('newsletter_subscribers')
-      .select('*')
-      .eq('active', true)
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
+    const data = await newsletterService.getSubscribers()
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })

@@ -1,4 +1,6 @@
-const supabase = require('../config/supabase')
+const ContactService = require('../services/contactService')
+
+const contactService = new ContactService()
 
 // POST /api/contact (public)
 const sendContact = async (req, res) => {
@@ -9,12 +11,7 @@ const sendContact = async (req, res) => {
   }
 
   try {
-    // Sauvegarder en BDD
-    const { error } = await supabase
-      .from('contact_messages')
-      .insert([{ first_name, last_name, email, subject, message, read: false }])
-
-    if (error) throw error
+    await contactService.sendContact(req.body)
 
     return res.status(201).json({ message: 'Message envoyé avec succès.' })
   } catch (err) {
@@ -26,12 +23,7 @@ const sendContact = async (req, res) => {
 // GET /api/admin/contact — tous les messages reçus (admin)
 const getMessages = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('contact_messages')
-      .select('*')
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
+    const data = await contactService.getMessages()
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -43,14 +35,7 @@ const markAsRead = async (req, res) => {
   const { id } = req.params
 
   try {
-    const { data, error } = await supabase
-      .from('contact_messages')
-      .update({ read: true })
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) throw error
+    const data = await contactService.markAsRead(id)
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })

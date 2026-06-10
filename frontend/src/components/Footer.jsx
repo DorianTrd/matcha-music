@@ -20,10 +20,10 @@ const Footer = () => {
 
         <div className="footer__socials">
           <h4>Réseaux sociaux</h4>
-          <a href="https://www.instagram.com/matcha" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.youtube.com/@matcha" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://open.spotify.com/artist/matcha" target="_blank" rel="noopener noreferrer">Spotify</a>
-          <a href="https://www.tiktok.com/@matcha" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.instagram.com/matchaoff" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.youtube.com/@matchaofficiel" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://open.spotify.com/intl-fr/artist/1MVUmUI5654HlEz9ja8J8m?fbclid=PAb21jcASTqUtleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafqrgCsvZtBDccSbATyKO0K4aV2SoLTUTpjepQAvskxE0dfa12eUW-IXLccAw_aem_lp8cqawQyHyZoREXOR2gsw" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.tiktok.com/@mat.tvv" target="_blank" rel="noopener noreferrer">TikTok</a>
         </div>
       </div>
 

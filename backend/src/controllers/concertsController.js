@@ -1,15 +1,11 @@
-const supabase = require('../config/supabase')
+const ConcertsService = require('../services/concertsService')
+
+const concertsService = new ConcertsService()
 
 // GET /api/concerts — tous les concerts à venir (public)
 const getConcerts = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('concerts')
-      .select('*')
-      .gte('date', new Date().toISOString())
-      .order('date', { ascending: true })
-
-    if (error) throw error
+    const data = await concertsService.getConcerts()
     return res.status(200).json(data)
   } catch (err) {
     console.error('Erreur getConcerts:', err)
@@ -20,12 +16,7 @@ const getConcerts = async (req, res) => {
 // GET /api/concerts/all — tous les concerts (admin)
 const getAllConcerts = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('concerts')
-      .select('*')
-      .order('date', { ascending: false })
-
-    if (error) throw error
+    const data = await concertsService.getAllConcerts()
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -35,13 +26,9 @@ const getAllConcerts = async (req, res) => {
 // GET /api/concerts/:slug
 const getConcertBySlug = async (req, res) => {
   try {
-    const { data, error } = await supabase
-      .from('concerts')
-      .select('*')
-      .eq('slug', req.params.slug)
-      .single()
+    const data = await concertsService.getConcertBySlug(req.params.slug)
 
-    if (error || !data) return res.status(404).json({ error: 'Concert introuvable.' })
+    if (!data) return res.status(404).json({ error: 'Concert introuvable.' })
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -57,13 +44,7 @@ const createConcert = async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
-      .from('concerts')
-      .insert([{ title, date, location, city, description, ticket_url, slug }])
-      .select()
-      .single()
-
-    if (error) throw error
+    const data = await concertsService.createConcert(req.body)
     return res.status(201).json(data)
   } catch (err) {
     console.error('Erreur createConcert:', err)
@@ -77,14 +58,7 @@ const updateConcert = async (req, res) => {
   const updates = req.body
 
   try {
-    const { data, error } = await supabase
-      .from('concerts')
-      .update(updates)
-      .eq('id', id)
-      .select()
-      .single()
-
-    if (error) throw error
+    const data = await concertsService.updateConcert(id, updates)
     return res.status(200).json(data)
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })
@@ -96,12 +70,7 @@ const deleteConcert = async (req, res) => {
   const { id } = req.params
 
   try {
-    const { error } = await supabase
-      .from('concerts')
-      .delete()
-      .eq('id', id)
-
-    if (error) throw error
+    await concertsService.deleteConcert(id)
     return res.status(200).json({ message: 'Concert supprimé.' })
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })

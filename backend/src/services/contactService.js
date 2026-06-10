@@ -1,0 +1,45 @@
+const supabase = require('../config/supabase')
+
+class ContactService {
+  async sendContact(payload) {
+    const { first_name, last_name, email, subject, message } = payload
+
+    const { error } = await supabase
+      .from('contact_messages')
+      .insert([{ first_name, last_name, email, subject, message, read: false }])
+
+    if (error) {
+      throw error
+    }
+  }
+
+  async getMessages() {
+    const { data, error } = await supabase
+      .from('contact_messages')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      throw error
+    }
+
+    return data
+  }
+
+  async markAsRead(id) {
+    const { data, error } = await supabase
+      .from('contact_messages')
+      .update({ read: true })
+      .eq('id', id)
+      .select()
+      .single()
+
+    if (error) {
+      throw error
+    }
+
+    return data
+  }
+}
+
+module.exports = ContactService

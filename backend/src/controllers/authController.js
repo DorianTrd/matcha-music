@@ -1,6 +1,6 @@
-const bcrypt = require('bcryptjs')
-const jwt = require('jsonwebtoken')
-const supabase = require('../config/supabase')
+const AuthService = require('../services/authService')
+
+const authService = new AuthService()
 
 // POST /api/admin/auth/login
 const login = async (req, res) => {
@@ -11,34 +11,16 @@ const login = async (req, res) => {
   }
 
   try {
-    // Récupérer l'admin depuis Supabase
-    const { data: admin, error } = await supabase
-      .from('admin_users')
-      .select('*')
-      .eq('email', email.toLowerCase())
-      .single()
+    const result = await authService.login(email, password)
 
-    if (error || !admin) {
+    if (!result) {
       return res.status(401).json({ error: 'Identifiants incorrects.' })
     }
-
-    // Vérifier le mot de passe
-    const isValid = await bcrypt.compare(password, admin.password_hash)
-    if (!isValid) {
-      return res.status(401).json({ error: 'Identifiants incorrects.' })
-    }
-
-    // Générer le JWT
-    const token = jwt.sign(
-      { id: admin.id, email: admin.email },
-      process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
-    )
 
     return res.status(200).json({
       message: 'Connexion réussie.',
-      token,
-      admin: { id: admin.id, email: admin.email }
+      token: result.token,
+      admin: result.admin
     })
   } catch (err) {
     console.error('Erreur login:', err)
