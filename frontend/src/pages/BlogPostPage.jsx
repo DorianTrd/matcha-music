@@ -76,8 +76,7 @@ const BlogPostPage = () => {
           </div>
 
           <footer className="blog-post__footer">
-            <p>Article écrit par <strong>MATCHA</strong> — Mathieu Chapignac</p>
-            <Link to="/blog" className="btn btn-outline">← Voir tous les articles</Link>
+            <p>Article écrit par <strong>MATCHA</strong>, Mathieu Chapignac</p>
           </footer>
         </div>
       </article>

@@ -1,76 +1,159 @@
+/* ================================================================
+   FOOTER
+================================================================ */
+
 .footer {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(235, 247, 255, 0.94)),
-    var(--color-dark-soft);
-  border-top: none;
+  background: #023047;
   margin-top: var(--spacing-xl);
+  position: relative;
+}
+
+/* ── Top section ── */
+.footer__top {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid rgba(142, 202, 230, 0.12);
 }
 
 .footer__inner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-lg);
-  padding: calc(var(--spacing-lg) + 0.5rem) 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
 }
 
+.footer__brand {
+  grid-column: 1 / -1;
+}
+
+/* ── Brand ── */
 .footer__logo {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-dark);
-  display: block;
-  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFB703;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+  transition: color 0.2s ease;
 }
 
-.footer__brand p {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+.footer__logo:hover {
+  color: #FB8500;
+}
+
+.footer__tagline {
+  color: rgba(142, 202, 230, 0.75);
+  font-size: 0.85rem;
   line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
-.footer__links,
+/* ── Social icons ── */
 .footer__socials {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
-.footer__links h4,
-.footer__socials h4 {
+.footer__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(142, 202, 230, 0.2);
+  border-radius: 4px;
+  color: #8ECAE6;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer__social:hover {
+  color: #FFB703;
+  border-color: rgba(255, 183, 3, 0.5);
+  background: rgba(255, 183, 3, 0.08);
+  transform: translateY(-4px);
+}
+
+/* ── Nav columns ── */
+.footer__col-title {
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-secondary);
-  margin-bottom: 0.25rem;
+  color: #219EBC;
+  margin-bottom: 1.1rem;
 }
 
-.footer__links a,
-.footer__socials a {
-  color: var(--color-text);
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer__nav a {
+  color: rgba(142, 202, 230, 0.7);
   font-size: 0.9rem;
-  transition: color 0.2s;
+  transition: all 0.22s ease;
+  position: relative;
+  padding-left: 0;
 }
 
-.footer__links a:hover,
-.footer__socials a:hover {
-  color: var(--color-secondary);
+.footer__nav a::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: #FB8500;
+  vertical-align: middle;
+  margin-right: 0;
+  transition: width 0.3s ease, margin-right 0.3s ease;
 }
 
+.footer__nav a:hover {
+  color: #ffffff;
+  padding-left: 0.5rem;
+}
+
+.footer__nav a:hover::before {
+  width: 14px;
+  margin-right: 6px;
+}
+
+/* ── Bottom bar ── */
 .footer__bottom {
-  border-top: none;
-  padding: 0 1.25rem 1.5rem;
+  padding: 1.25rem 0;
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .footer__bottom p {
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  text-align: center;
+  color: rgba(142, 202, 230, 0.4);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
-@media (min-width: 768px) {
+.footer__bottom-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(142, 202, 230, 0.15), transparent);
+  max-width: 200px;
+}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+
+@media (min-width: 900px) {
   .footer__inner {
     grid-template-columns: 2fr 1fr 1fr;
-    padding: calc(var(--spacing-lg) + 0.75rem) 2rem;
+    gap: 2.5rem;
+  }
+
+  .footer__brand {
+    grid-column: auto;
   }
 }

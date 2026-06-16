@@ -44,7 +44,7 @@ const NewsletterWidget = () => {
       <div className="newsletter__inner">
         <div className="newsletter__text">
           <h2>Restez dans la boucle</h2>
-          <p>Concerts, nouveautés musicales, dates de cours — recevez les actus de MATCHA directement dans votre boîte mail.</p>
+          <p>Concerts, nouveautés musicales, dates de cours : recevez les actus de MATCHA directement dans votre boîte mail.</p>
         </div>
         <form className="newsletter__form" onSubmit={handleSubmit}>
           {status && (

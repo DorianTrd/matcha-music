@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './BlogPage.css'
 
 const BlogPage = () => {
@@ -25,9 +26,19 @@ const BlogPage = () => {
     coulisses: 'Coulisses',
   }
 
+  const categoryColor = {
+    concerts: '#FFB703',
+    'cours-guitare': '#219EBC',
+    actualite: '#FB8500',
+    coulisses: '#8ECAE6',
+  }
+
   const filtered = activeCategory === 'all' ? posts : posts.filter(p => p.category === activeCategory)
 
   const formatDate = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+
+  const filtersRef = useScrollReveal({ delay: 0 })
+  const gridRef    = useScrollReveal({ delay: 0.1 })
 
   return (
     <>
@@ -40,15 +51,15 @@ const BlogPage = () => {
         <div className="container">
           <p className="page-label">Journal</p>
           <h1>Blog</h1>
-          <p className="page-subtitle">Concerts, musique & coulisses</p>
+          <p className="page-subtitle">Concerts, musique &amp; coulisses</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          {/* Filtres catégories */}
+
           {categories.length > 1 && (
-            <div className="blog-filters">
+            <div ref={filtersRef} className="blog-filters">
               {categories.map(cat => (
                 <button
                   key={cat}
@@ -61,15 +72,20 @@ const BlogPage = () => {
             </div>
           )}
 
-          {loading && <p className="text-muted">Chargement des articles...</p>}
+          {loading && <p className="blog-state">Chargement des articles...</p>}
 
           {!loading && filtered.length === 0 && (
-            <p className="text-muted">Aucun article pour le moment. Revenez bientôt !</p>
+            <p className="blog-state">Aucun article pour le moment. Revenez bientôt !</p>
           )}
 
-          <div className="blog-grid">
+          <div ref={gridRef} className="blog-grid">
             {filtered.map(post => (
-              <article key={post.id} className="blog-card">
+              <article
+                key={post.id}
+                className="blog-card"
+                style={{ '--cat-color': categoryColor[post.category] || '#FFB703' }}
+              >
+                <div className="blog-card__accent" />
                 <div className="blog-card__meta">
                   {post.category && (
                     <span className="blog-card__category">{categoryLabel[post.category] || post.category}</span>
@@ -83,7 +99,8 @@ const BlogPage = () => {
                   <p className="blog-card__excerpt">{post.excerpt}</p>
                 )}
                 <Link to={`/blog/${post.slug}`} className="blog-card__link">
-                  Lire l'article →
+                  Lire l'article
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </Link>
               </article>
             ))}

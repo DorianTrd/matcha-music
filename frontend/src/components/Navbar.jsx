@@ -1,12 +1,29 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import './Navbar.css'
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const navbarRef = useRef(null) 
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+
+      if (menuOpen && navbarRef.current && !navbarRef.current.contains(event.target)) {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    
+    return () => {
+
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [menuOpen])
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navbarRef}>
       <div className="container navbar__inner">
         <NavLink to="/" className="navbar__logo" onClick={() => setMenuOpen(false)}>
           MATCHA
@@ -26,7 +43,7 @@ const Navbar = () => {
           <NavLink to="/concerts" onClick={() => setMenuOpen(false)}>Concerts</NavLink>
           <NavLink to="/cours-guitare" onClick={() => setMenuOpen(false)}>Cours</NavLink>
           <NavLink to="/blog" onClick={() => setMenuOpen(false)}>Blog</NavLink>
-          <NavLink to="/contact" onClick={() => setMenuOpen(false)} className="navbar__cta">Contact</NavLink>
+          <NavLink to="/contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
         </nav>
       </div>
     </header>

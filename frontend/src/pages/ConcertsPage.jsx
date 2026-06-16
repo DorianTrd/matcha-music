@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './ConcertsPage.css'
 
 const ConcertsPage = () => {
@@ -24,30 +25,33 @@ const ConcertsPage = () => {
     }
   }
 
+  const headerRef  = useScrollReveal({ delay: 0 })
+  const listRef    = useScrollReveal({ delay: 0.1 })
+
   return (
     <>
       <Helmet>
         <title>Concerts & Dates — MATCHA Guitariste Savoie</title>
-        <meta name="description" content="Retrouvez toutes les dates de concerts de MATCHA en Savoie, Haute-Savoie et Auvergne-Rhône-Alpes. Réservez vos places dès maintenant." />
+        <meta name="description" content="Retrouvez toutes les dates de concerts de MATCHA en Savoie, Haute-Savoie et Auvergne-Rhône-Alpes." />
       </Helmet>
 
       <section className="page-header">
         <div className="container">
           <p className="page-label">Agenda</p>
-          <h1>Concerts & Dates</h1>
-          <p className="page-subtitle">MATCHA en live près de chez vous</p>
+          <h1>Concerts &amp; Dates</h1>
+          <p className="page-subtitle">MATCHA en live, Savoie &amp; Haute-Savoie</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          {loading && <p className="text-muted">Chargement des dates...</p>}
-          {error && <p className="text-error">{error}</p>}
+          {loading && <p className="concerts-state">Chargement des dates...</p>}
+          {error && <p className="concerts-state concerts-state--error">{error}</p>}
           {!loading && !error && concerts.length === 0 && (
-            <p className="text-muted">Aucun concert programmé pour le moment. Revenez bientôt !</p>
+            <p className="concerts-state">Aucun concert programmé pour le moment. Revenez bientôt !</p>
           )}
 
-          <div className="concerts-list">
+          <div ref={listRef} className="concerts-list">
             {concerts.map(concert => {
               const { day, month, year, time } = formatDate(concert.date)
               return (
@@ -60,12 +64,16 @@ const ConcertsPage = () => {
                   <div className="concert-card__info">
                     <h3>{concert.title}</h3>
                     <p className="concert-card__location">
-                      📍 {concert.location}{concert.city ? `, ${concert.city}` : ''}
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      {concert.location}{concert.city ? `, ${concert.city}` : ''}
                     </p>
                     {concert.description && (
                       <p className="concert-card__desc">{concert.description}</p>
                     )}
-                    <span className="concert-card__time">🕐 {time}</span>
+                    <span className="concert-card__time">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      {time}
+                    </span>
                   </div>
                   {concert.ticket_url && (
                     <div className="concert-card__action">

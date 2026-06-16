@@ -1,0 +1,275 @@
+/* =========================================================
+   MENU BUTTON — fixed rectangle top-right
+========================================================= */
+
+.menu-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  padding: 0.6rem 1.1rem 0.6rem 1.2rem;
+  background: #023047;
+  border: 1px solid rgba(142, 202, 230, 0.25);
+  border-radius: 4px;
+
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: #FFB703;
+  border-color: #FFB703;
+}
+
+/* Text label */
+.menu-btn__label {
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #FFB703;
+  transition: color 0.3s ease;
+  min-width: 40px;
+  text-align: right;
+}
+
+.menu-btn:hover .menu-btn__label {
+  color: #023047;
+}
+
+/* Lines icon */
+.menu-btn__icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+
+.menu-btn__line {
+  display: block;
+  height: 1.5px;
+  background: #FFB703;
+  border-radius: 2px;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1),
+              background 0.3s ease,
+              width 0.35s ease;
+}
+
+.menu-btn:hover .menu-btn__line {
+  background: #023047;
+}
+
+/* Open state */
+.menu-btn--open {
+  background: #FFB703;
+  border-color: #FFB703;
+}
+
+.menu-btn--open .menu-btn__label {
+  color: #023047;
+}
+
+.menu-btn--open .menu-btn__line {
+  background: #023047;
+}
+
+.menu-btn--open .menu-btn__line--top {
+  transform: rotate(45deg) translate(4.5px, 4.5px);
+}
+
+.menu-btn--open .menu-btn__line--bottom {
+  transform: rotate(-45deg) translate(4.5px, -4.5px);
+}
+
+/* =========================================================
+   MENU OVERLAY — full-screen slide from right
+========================================================= */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #023047;
+  overflow-y: auto;
+  pointer-events: none;
+  /* GSAP controls translateX; is-open enables clicks */
+}
+
+.menu-overlay.is-open {
+  pointer-events: auto;
+}
+
+/* When JS has translated to x=0, pointer-events re-enabled via GSAP */
+
+.menu-overlay__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 2rem 2.5rem;
+}
+
+/* ── Brand ─────────────────────────────────────────────── */
+.menu-overlay__brand {
+  padding-top: 3.5rem;
+  margin-bottom: clamp(2rem, 6vh, 4rem);
+}
+
+.menu-overlay__brand-name {
+  display: block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: #FFB703;
+}
+
+.menu-overlay__brand-sub {
+  display: block;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 0.85rem;
+}
+
+/* ── Nav links ─────────────────────────────────────────── */
+.menu-overlay__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-overlay__link {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+
+  padding: clamp(1rem, 2.5vh, 1.5rem) 0;
+  border-top: 1px solid rgba(142, 202, 230, 0.1);
+
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  transition: padding-left 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.menu-overlay__link:last-child {
+  border-bottom: 1px solid rgba(142, 202, 230, 0.1);
+}
+
+/* orange underline that grows on hover */
+.menu-overlay__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: #FB8500;
+  transition: width 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.menu-overlay__link:hover {
+  padding-left: 0.5rem;
+}
+
+.menu-overlay__link:hover::after {
+  width: 100%;
+}
+
+.menu-overlay__link-num {
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #219EBC;
+  transition: color 0.3s ease;
+}
+
+.menu-overlay__link:hover .menu-overlay__link-num {
+  color: #FB8500;
+}
+
+.menu-overlay__link-text {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  color: #8ECAE6;
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.menu-overlay__link:hover .menu-overlay__link-text {
+  color: #ffffff;
+}
+
+.menu-overlay__link-arrow {
+  font-size: 1.1rem;
+  color: #219EBC;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+}
+
+.menu-overlay__link:hover .menu-overlay__link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: #FB8500;
+}
+
+/* ── Socials ───────────────────────────────────────────── */
+.menu-overlay__socials {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.menu-overlay__social {
+  color: #FFB703;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.menu-overlay__social:hover {
+  color: #FB8500;
+  transform: translateY(-5px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (min-width: 768px) {
+  .menu-overlay__content {
+    padding: 2rem 4rem 3rem;
+  }
+
+  .menu-btn {
+    top: 2rem;
+    right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .menu-overlay__content {
+    padding: 2rem 6rem 3rem;
+  }
+}
