@@ -4,7 +4,6 @@
 
 .footer {
   background: #023047;
-  margin-top: var(--spacing-xl);
   position: relative;
 }
 
@@ -134,6 +133,16 @@
   color: rgba(142, 202, 230, 0.4);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
+}
+
+.footer__bottom p a {
+  color: inherit;
+  text-decoration-color: rgba(142, 202, 230, 0.25);
+  transition: color 0.2s ease;
+}
+
+.footer__bottom p a:hover {
+  color: #FFB703;
 }
 
 .footer__bottom-line {

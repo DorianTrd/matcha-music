@@ -74,7 +74,12 @@ const Footer = () => {
 
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
-          <p>© {new Date().getFullYear()} MATCHA. Site réalisé par Dorian TARDIEU.</p>
+          <p>
+            © {new Date().getFullYear()} MATCHA. Site réalisé par{' '}
+            <a href="https://www.linkedin.com/in/dorian-tardieu-9a4846232/" target="_blank" rel="noopener noreferrer">
+              Dorian TARDIEU
+            </a>.
+          </p>
           <div className="footer__bottom-line" />
         </div>
       </div>

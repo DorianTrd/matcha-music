@@ -16,29 +16,28 @@ const HomePage = () => {
     { image: '/images/mathieu3.jfif', position: 'top center' },
     { image: '/images/mathieu6.jfif', position: 'center 48%' },
     { image: '/images/mathieu9.jfif', position: 'center 30%' },
-    { image: '/images/mathieu10.jfif', position: 'center' },
     { image: '/images/mathieu11.jfif', position: 'center' },
-    { image: '/images/mathieu12.jfif', position: 'center' },
     { image: '/images/mathieu13.jfif', position: 'center' },
+    { image: '/images/mathieu10.jfif', position: 'center' },
     { image: '/images/mathieu14.jfif', position: 'center 30%' },
   ]
   const slides = [...baseSlides, baseSlides[0]]
 
   const [activeSlide, setActiveSlide] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(true)
-  const [nlEmail, setNlEmail]         = useState('')
+  const [nlEmail, setNlEmail] = useState('')
   const [nlFirstName, setNlFirstName] = useState('')
-  const [nlStatus, setNlStatus]       = useState(null)
-  const [nlMsg, setNlMsg]             = useState('')
-  const [nlLoading, setNlLoading]     = useState(false)
+  const [nlStatus, setNlStatus]= useState(null)
+  const [nlMsg, setNlMsg] = useState('')
+  const [nlLoading, setNlLoading] = useState(false)
 
   // Refs
-  const tagRef     = useRef(null)
+  const tagRef = useRef(null)
   const outlineRef = useRef(null)
-  const bioRef     = useRef(null)
-  const statsRef   = useRef(null)
+  const bioRef = useRef(null)
+  const statsRef = useRef(null)
   const statNumRefs = useRef([])
-  const nlRef      = useRef(null)
+  const nlRef = useRef(null)
 
   /* ── Carousel ── */
   useEffect(() => {
