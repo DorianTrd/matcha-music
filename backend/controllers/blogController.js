@@ -1,3 +1,5 @@
+const fs = require('fs')
+const path = require('path')
 const BlogService = require('../services/blogService')
 
 const blogService = new BlogService()
@@ -38,15 +40,23 @@ const getAllPosts = async (req, res) => {
 const createPost = async (req, res) => {
   const {
     title, slug, content, excerpt,
-    meta_title, meta_description, category, published
+    meta_title, meta_description, category, published, author_name
   } = req.body
 
   if (!title || !slug || !content) {
     return res.status(400).json({ error: 'Titre, slug et contenu sont requis.' })
   }
 
+  const payload = {
+    title, slug, content, excerpt, meta_title, meta_description, category, author_name,
+    published: published === true || published === 'true',
+  }
+  if (req.file) {
+    payload.image_url = `/uploads/blog/${req.file.filename}`
+  }
+
   try {
-    const data = await blogService.createPost(req.body)
+    const data = await blogService.createPost(payload)
     return res.status(201).json(data)
   } catch (err) {
     console.error('Erreur createPost:', err)
@@ -57,11 +67,31 @@ const createPost = async (req, res) => {
 // PUT /api/admin/blog/:id (admin)
 const updatePost = async (req, res) => {
   const { id } = req.params
+  const {
+    title, slug, content, excerpt,
+    meta_title, meta_description, category, published, author_name
+  } = req.body
+
+  const payload = { title, slug, content, excerpt, meta_title, meta_description, category, author_name }
+  if (published !== undefined) {
+    payload.published = published === true || published === 'true'
+  }
 
   try {
-    const data = await blogService.updatePost(id, req.body)
+    if (req.file) {
+      const existing = await blogService.getPostById(id)
+      payload.image_url = `/uploads/blog/${req.file.filename}`
+      if (existing?.image_url) {
+        const oldPath = path.join(__dirname, '../', existing.image_url)
+        fs.unlink(oldPath, () => {})
+      }
+    }
+
+    const cleanPayload = Object.fromEntries(Object.entries(payload).filter(([, v]) => v !== undefined))
+    const data = await blogService.updatePost(id, cleanPayload)
     return res.status(200).json(data)
   } catch (err) {
+    console.error('Erreur updatePost:', err)
     return res.status(500).json({ error: 'Erreur serveur.' })
   }
 }
@@ -71,7 +101,12 @@ const deletePost = async (req, res) => {
   const { id } = req.params
 
   try {
+    const existing = await blogService.getPostById(id)
     await blogService.deletePost(id)
+    if (existing?.image_url) {
+      const imagePath = path.join(__dirname, '../', existing.image_url)
+      fs.unlink(imagePath, () => {})
+    }
     return res.status(200).json({ message: 'Article supprimé.' })
   } catch (err) {
     return res.status(500).json({ error: 'Erreur serveur.' })

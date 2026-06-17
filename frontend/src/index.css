@@ -3,7 +3,7 @@
    #8ECAE6 · #219EBC · #023047 · #FFB703 · #FB8500
 ================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* ── Palette principale ── */
@@ -31,6 +31,7 @@
   /* ── Typo ── */
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-body:    'Geist', 'Inter', system-ui, sans-serif;
+  --font-handwriting: 'Caveat', cursive;
 
   /* ── Spacing ── */
   --container-max: 1100px;
@@ -75,6 +76,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-shell__main {
+  flex: 1 0 auto;
+}
+
 a {
   color: var(--color-text);
   text-decoration: none;
@@ -111,44 +122,6 @@ img {
   padding: var(--spacing-lg) 0;
 }
 
-/* ── Page header ── */
-.page-header {
-  background: var(--navy);
-  padding: clamp(3.5rem, 7vh, 5rem) 0 clamp(1.5rem, 3vh, 2.5rem);
-  position: relative;
-  overflow: hidden;
-}
-
-.page-header::before {
-  content: 'MATCHA';
-  position: absolute;
-  right: -2rem;
-  bottom: -3rem;
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 20vw, 18rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: rgba(255, 183, 3, 0.05);
-  pointer-events: none;
-  user-select: none;
-}
-
-.page-header::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--amber), var(--sunset), transparent 60%);
-}
-
-.page-header .container {
-  position: relative;
-  z-index: 1;
-}
-
 .page-label {
   display: inline-block;
   font-size: 0.68rem;
@@ -159,18 +132,9 @@ img {
   font-weight: 500;
 }
 
-.page-header h1 {
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
-  margin-bottom: 0.85rem;
-  color: #ffffff;
-  line-height: 1.05;
-}
-
-.page-subtitle {
-  color: rgba(142, 202, 230, 0.75);
-  font-size: 1.05rem;
-  max-width: 580px;
-  line-height: 1.75;
+/* ── Page hero (handwritten header) ── */
+.page-hero + .section {
+  padding-top: var(--spacing-sm);
 }
 
 /* ================================================================

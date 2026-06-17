@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
-import './AdminLayout.css'
+import AdminLayout from './AdminLayout'
 
 const AdminCourses = () => {
-  const { token, logout } = useAuth()
+  const { token } = useAuth()
   const allWeekDays = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
   const [reservations, setReservations] = useState([])
   const [availableDays, setAvailableDays] = useState(allWeekDays)
@@ -97,23 +96,7 @@ const AdminCourses = () => {
   return (
     <>
       <Helmet><title>Réservations — Admin MATCHA</title><meta name="robots" content="noindex" /></Helmet>
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <div className="admin-sidebar__logo">MATCHA</div>
-          <nav className="admin-sidebar__nav">
-            <Link to="/admin" className="admin-nav-link">Dashboard</Link>
-            <Link to="/admin/concerts" className="admin-nav-link">🎵 Concerts</Link>
-            <Link to="/admin/courses" className="admin-nav-link active">🎸 Réservations</Link>
-            <Link to="/admin/blog" className="admin-nav-link">✍️ Blog</Link>
-            <Link to="/admin/newsletter" className="admin-nav-link">📧 Newsletter</Link>
-            <Link to="/admin/messages" className="admin-nav-link">💬 Messages</Link>
-          </nav>
-          <div className="admin-sidebar__footer">
-            <button onClick={logout} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.4rem 0.75rem' }}>Déconnexion</button>
-          </div>
-        </aside>
-
-        <main className="admin-main">
+      <AdminLayout active="courses">
           <div className="admin-header">
             <h1>Réservations cours</h1>
             <p className="text-muted">{reservations.filter(r => r.status === 'pending').length} en attente</p>
@@ -175,8 +158,7 @@ const AdminCourses = () => {
               </table>
             </div>
           )}
-        </main>
-      </div>
+      </AdminLayout>
     </>
   )
 }

@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
-import './AdminLayout.css'
+import AdminLayout from './AdminLayout'
 
 // ─── AdminNewsletter ──────────────────────────────────────────
 export const AdminNewsletter = () => {
-  const { token, logout } = useAuth()
+  const { token } = useAuth()
   const [subscribers, setSubscribers] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -27,22 +26,7 @@ export const AdminNewsletter = () => {
   return (
     <>
       <Helmet><title>Newsletter — Admin MATCHA</title><meta name="robots" content="noindex" /></Helmet>
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <div className="admin-sidebar__logo">MATCHA</div>
-          <nav className="admin-sidebar__nav">
-            <Link to="/admin" className="admin-nav-link">Dashboard</Link>
-            <Link to="/admin/concerts" className="admin-nav-link">🎵 Concerts</Link>
-            <Link to="/admin/courses" className="admin-nav-link">🎸 Réservations</Link>
-            <Link to="/admin/blog" className="admin-nav-link">✍️ Blog</Link>
-            <Link to="/admin/newsletter" className="admin-nav-link active">📧 Newsletter</Link>
-            <Link to="/admin/messages" className="admin-nav-link">💬 Messages</Link>
-          </nav>
-          <div className="admin-sidebar__footer">
-            <button onClick={logout} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.4rem 0.75rem' }}>Déconnexion</button>
-          </div>
-        </aside>
-        <main className="admin-main">
+      <AdminLayout active="newsletter">
           <div className="admin-header" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
             <div>
               <h1>Newsletter</h1>
@@ -67,15 +51,14 @@ export const AdminNewsletter = () => {
               </table>
             </div>
           )}
-        </main>
-      </div>
+      </AdminLayout>
     </>
   )
 }
 
 // ─── AdminMessages ────────────────────────────────────────────
 export const AdminMessages = () => {
-  const { token, logout } = useAuth()
+  const { token } = useAuth()
   const [messages, setMessages] = useState([])
   const [loading, setLoading] = useState(true)
   const headers = { Authorization: `Bearer ${token}` }
@@ -114,22 +97,7 @@ export const AdminMessages = () => {
   return (
     <>
       <Helmet><title>Messages — Admin MATCHA</title><meta name="robots" content="noindex" /></Helmet>
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <div className="admin-sidebar__logo">MATCHA</div>
-          <nav className="admin-sidebar__nav">
-            <Link to="/admin" className="admin-nav-link">Dashboard</Link>
-            <Link to="/admin/concerts" className="admin-nav-link">🎵 Concerts</Link>
-            <Link to="/admin/courses" className="admin-nav-link">🎸 Réservations</Link>
-            <Link to="/admin/blog" className="admin-nav-link">✍️ Blog</Link>
-            <Link to="/admin/newsletter" className="admin-nav-link">📧 Newsletter</Link>
-            <Link to="/admin/messages" className="admin-nav-link active">💬 Messages</Link>
-          </nav>
-          <div className="admin-sidebar__footer">
-            <button onClick={logout} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.4rem 0.75rem' }}>Déconnexion</button>
-          </div>
-        </aside>
-        <main className="admin-main">
+      <AdminLayout active="messages">
           <div className="admin-header">
             <h1>Messages</h1>
             <p className="text-muted">{messages.filter(m => !m.read).length} non lu(s)</p>
@@ -169,27 +137,30 @@ export const AdminMessages = () => {
               {messages.length === 0 && <p className="text-muted">Aucun message</p>}
             </div>
           )}
-        </main>
-      </div>
+      </AdminLayout>
     </>
   )
 }
 
 // ─── AdminBlog ────────────────────────────────────────────────
 export const AdminBlog = () => {
-  const { token, logout } = useAuth()
+  const { token } = useAuth()
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState(null)
-  const [form, setForm] = useState({ title: '', slug: '', content: '', category: '', published: false })
+  const [form, setForm] = useState({ title: '', slug: '', content: '', category: '', published: false, author_name: 'MATCHA' })
+  const [imageFile, setImageFile] = useState(null)
+  const [imagePreview, setImagePreview] = useState(null)
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
-  const emptyForm = { title: '', slug: '', content: '', category: '', published: false }
+  const emptyForm = { title: '', slug: '', content: '', category: '', published: false, author_name: 'MATCHA' }
 
   const resetForm = () => {
     setForm(emptyForm)
     setEditingId(null)
+    setImageFile(null)
+    setImagePreview(null)
   }
 
   const fetchPosts = () => {
@@ -213,6 +184,12 @@ export const AdminBlog = () => {
     setShowForm((prev) => !prev)
   }
 
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0] || null
+    setImageFile(file)
+    setImagePreview(file ? URL.createObjectURL(file) : null)
+  }
+
   const openEditForm = (post) => {
     setEditingId(post.id)
     setForm({
@@ -220,8 +197,11 @@ export const AdminBlog = () => {
       slug: post.slug || '',
       content: post.content || '',
       category: post.category || '',
-      published: Boolean(post.published)
+      published: Boolean(post.published),
+      author_name: post.author_name || 'MATCHA'
     })
+    setImageFile(null)
+    setImagePreview(post.image_url || null)
     setShowForm(true)
   }
 
@@ -230,7 +210,18 @@ export const AdminBlog = () => {
 
     const url = editingId ? `/api/blog/admin/${editingId}` : '/api/blog/admin'
     const method = editingId ? 'PUT' : 'POST'
-    const res = await fetch(url, { method, headers, body: JSON.stringify(form) })
+
+    const fd = new FormData()
+    Object.entries(form).forEach(([key, value]) => {
+      fd.append(key, typeof value === 'boolean' ? String(value) : value ?? '')
+    })
+    if (imageFile) fd.append('image', imageFile)
+
+    const res = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${token}` },
+      body: fd
+    })
 
     if (res.ok) {
       setShowForm(false)
@@ -259,22 +250,7 @@ export const AdminBlog = () => {
   return (
     <>
       <Helmet><title>Blog — Admin MATCHA</title><meta name="robots" content="noindex" /></Helmet>
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <div className="admin-sidebar__logo">MATCHA</div>
-          <nav className="admin-sidebar__nav">
-            <Link to="/admin" className="admin-nav-link">Dashboard</Link>
-            <Link to="/admin/concerts" className="admin-nav-link">🎵 Concerts</Link>
-            <Link to="/admin/courses" className="admin-nav-link">🎸 Réservations</Link>
-            <Link to="/admin/blog" className="admin-nav-link active">✍️ Blog</Link>
-            <Link to="/admin/newsletter" className="admin-nav-link">📧 Newsletter</Link>
-            <Link to="/admin/messages" className="admin-nav-link">💬 Messages</Link>
-          </nav>
-          <div className="admin-sidebar__footer">
-            <button onClick={logout} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.4rem 0.75rem' }}>Déconnexion</button>
-          </div>
-        </aside>
-        <main className="admin-main">
+      <AdminLayout active="blog">
           <div className="admin-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div><h1>Blog</h1><p className="text-muted">{posts.length} article(s)</p></div>
             <button className="btn btn-primary" onClick={openCreateForm}>{showForm ? 'Annuler' : '+ Nouvel article'}</button>
@@ -296,6 +272,21 @@ export const AdminBlog = () => {
                   </select>
                 </div>
               </div>
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Auteur</label>
+                  <input name="author_name" value={form.author_name} onChange={handleChange} placeholder="MATCHA" />
+                </div>
+                <div className="form-group">
+                  <label>Image de couverture</label>
+                  <input type="file" name="image" accept="image/*" onChange={handleImageChange} />
+                </div>
+              </div>
+              {imagePreview && (
+                <div style={{ marginBottom: '1rem' }}>
+                  <img src={imagePreview} alt="Aperçu" style={{ maxWidth: '220px', borderRadius: 'var(--radius-sm)' }} />
+                </div>
+              )}
               <div className="form-group"><label>Contenu *</label><textarea name="content" value={form.content} onChange={handleChange} rows={8} required /></div>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', marginBottom: '1rem' }}>
                 <input type="checkbox" name="published" checked={form.published} onChange={handleChange} />
@@ -331,8 +322,7 @@ export const AdminBlog = () => {
               </table>
             </div>
           )}
-        </main>
-      </div>
+      </AdminLayout>
     </>
   )
 }

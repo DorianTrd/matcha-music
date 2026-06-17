@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PageHero from '../components/PageHero'
 import './BlogPage.css'
 
 const BlogPage = () => {
@@ -47,13 +48,7 @@ const BlogPage = () => {
         <meta name="description" content="Suivez l'actualité de MATCHA : dates de concerts, conseils guitare, coulisses de la musique indépendante en Savoie et Haute-Savoie." />
       </Helmet>
 
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">Journal</p>
-          <h1>Blog</h1>
-          <p className="page-subtitle">Concerts, musique &amp; coulisses</p>
-        </div>
-      </section>
+      <PageHero pageName="blog" />
 
       <section className="section">
         <div className="container">
@@ -85,23 +80,30 @@ const BlogPage = () => {
                 className="blog-card"
                 style={{ '--cat-color': categoryColor[post.category] || '#FFB703' }}
               >
-                <div className="blog-card__accent" />
-                <div className="blog-card__meta">
-                  {post.category && (
-                    <span className="blog-card__category">{categoryLabel[post.category] || post.category}</span>
+                <Link to={`/blog/${post.slug}`} className="blog-card__media">
+                  {post.image_url ? (
+                    <img src={post.image_url} alt={post.title} className="blog-card__image" loading="lazy" />
+                  ) : (
+                    <div className="blog-card__image blog-card__image--placeholder" />
                   )}
-                  <span className="blog-card__date">{formatDate(post.published_at)}</span>
-                </div>
-                <h2 className="blog-card__title">
-                  <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                </h2>
-                {post.excerpt && (
-                  <p className="blog-card__excerpt">{post.excerpt}</p>
-                )}
-                <Link to={`/blog/${post.slug}`} className="blog-card__link">
-                  Lire l'article
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  {post.category && (
+                    <span className="blog-card__badge" style={{ background: categoryColor[post.category] || '#FFB703' }}>
+                      {categoryLabel[post.category] || post.category}
+                    </span>
+                  )}
                 </Link>
+                <div className="blog-card__body">
+                  <h2 className="blog-card__title">
+                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h2>
+                  {post.excerpt && (
+                    <p className="blog-card__excerpt">{post.excerpt}</p>
+                  )}
+                  <div className="blog-card__footer">
+                    <span className="blog-card__author">{post.author_name || 'MATCHA'}</span>
+                    <span className="blog-card__date">{formatDate(post.published_at)}</span>
+                  </div>
+                </div>
               </article>
             ))}
           </div>

@@ -55,18 +55,18 @@ const BlogPostPage = () => {
           </div>
 
           <header className="blog-post__header">
+            {post.image_url && (
+              <img src={post.image_url} alt={post.title} className="blog-post__image" />
+            )}
             <div className="blog-post__meta">
               {post.category && (
-                <span className="blog-card__category">{post.category}</span>
+                <span className="blog-post__category">{post.category}</span>
               )}
               {post.published_at && (
-                <span className="blog-card__date">{formatDate(post.published_at)}</span>
+                <span className="blog-post__date">{formatDate(post.published_at)}</span>
               )}
             </div>
             <h1 className="blog-post__title">{post.title}</h1>
-            {post.excerpt && (
-              <p className="blog-post__excerpt">{post.excerpt}</p>
-            )}
           </header>
 
           <div className="blog-post__content">
@@ -76,7 +76,7 @@ const BlogPostPage = () => {
           </div>
 
           <footer className="blog-post__footer">
-            <p>Article écrit par <strong>MATCHA</strong>, Mathieu Chapignac</p>
+            <p>Article écrit par <strong>{post.author_name || 'MATCHA'}</strong></p>
           </footer>
         </div>
       </article>

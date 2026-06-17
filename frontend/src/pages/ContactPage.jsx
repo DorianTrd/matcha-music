@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PageHero from '../components/PageHero'
 import './ContactPage.css'
 
 const ContactPage = () => {
@@ -47,14 +48,6 @@ const ContactPage = () => {
         <title>Contact — MATCHA Musicien</title>
         <meta name="description" content="Contactez MATCHA pour une prestation musicale, un concert, ou une demande de cours de guitare en Savoie et Haute-Savoie." />
       </Helmet>
-
-      <section className="page-header">
-        <div className="container">
-          <p className="page-label">Prenons contact</p>
-          <h1>Contact</h1>
-          <p className="page-subtitle">Prestation, concert, cours de guitare : écrivez-moi</p>
-        </div>
-      </section>
 
       <section className="section">
         <div className="container contact__layout">

@@ -13,7 +13,7 @@ class BlogService {
   async getPosts() {
     const { data, error } = await supabase
       .from('blog_posts')
-      .select('id, title, slug, excerpt, meta_title, meta_description, published_at, category')
+      .select('id, title, slug, excerpt, meta_title, meta_description, published_at, category, image_url, author_name')
       .eq('published', true)
       .order('published_at', { ascending: false })
 
@@ -53,7 +53,7 @@ class BlogService {
   }
 
   async createPost(payload) {
-    const { title, slug, content, excerpt, meta_title, meta_description, category, published } = payload
+    const { title, slug, content, excerpt, meta_title, meta_description, category, published, image_url, author_name } = payload
     const generatedExcerpt = excerpt || this.buildExcerpt(content)
 
     const { data, error } = await supabase
@@ -67,13 +67,29 @@ class BlogService {
         meta_description: meta_description || generatedExcerpt,
         category,
         published: published || false,
-        published_at: published ? new Date().toISOString() : null
+        published_at: published ? new Date().toISOString() : null,
+        image_url: image_url || null,
+        author_name: author_name || null
       }])
       .select()
       .single()
 
     if (error) {
       throw error
+    }
+
+    return data
+  }
+
+  async getPostById(id) {
+    const { data, error } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('id', id)
+      .single()
+
+    if (error) {
+      return null
     }
 
     return data

@@ -1,0 +1,50 @@
+.page-hero {
+  padding: clamp(2rem, 5vh, 3rem) 0 clamp(4rem, 3vh, 2rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero__stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.78;
+}
+
+.page-hero__word {
+  font-family: var(--font-handwriting);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  display: inline-block;
+}
+
+.page-hero__word--brand {
+  color: var(--ocean);
+  align-self: flex-start;
+  transform: rotate(-2deg);
+}
+
+.page-hero__word-group {
+  position: relative;
+  align-self: flex-start;
+  margin-left: clamp(1.5rem, 6vw, 4rem);
+  margin-top: -0.15em;
+}
+
+.page-hero__word--name {
+  color: var(--amber);
+  text-transform: lowercase;
+  transform: rotate(1.5deg);
+}
+
+.page-hero__underline {
+  position: absolute;
+  left: -4%;
+  bottom: -0.35em;
+  width: 108%;
+  height: 0.5em;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .page-hero__stack { line-height: 0.7; }
+}
