@@ -180,7 +180,8 @@ const CoursesPage = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="message">Quelques mots sur votre niveau et vos envies</label>
-                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={4} placeholder="Ex : je suis débutant complet, j'aimerais apprendre quelques accords de base..." />
+                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={4} maxLength={500} placeholder="Ex : je suis débutant complet, j'aimerais apprendre quelques accords de base..." />
+                <p className="text-muted" style={{ fontSize: '0.75rem', textAlign: 'right', marginTop: '0.25rem' }}>{form.message.length}/500</p>
               </div>
               <button type="submit" className="btn btn-primary courses__submit" disabled={loading}>
                 {loading ? 'Envoi...' : 'Envoyer →'}

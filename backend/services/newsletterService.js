@@ -16,7 +16,7 @@ class NewsletterService {
         ${bodyHtml}
         <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e5e5;" />
         <p style="font-size: 0.75rem; color: #888;">
-          Vous recevez cet email car vous êtes inscrit à la newsletter de MATCHA.
+          Vous recevez cet email car vous êtes désormais inscrit à la newsletter de MATCHA!
           <a href="${unsubscribeLink}">Se désinscrire</a>
         </p>
       </div>
@@ -33,7 +33,7 @@ class NewsletterService {
 
     try {
       await transporter.sendMail({
-        from: `"MATCHA" <${process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER}>`,
+        from: `"MATCHA" <${process.env.SMTP_USER}>`,
         to: email,
         subject: 'Bienvenue dans la newsletter de MATCHA 🎸',
         html: this.buildEmailHtml(body, unsubscribeLink)
@@ -54,7 +54,7 @@ class NewsletterService {
       const unsubscribeLink = this.buildUnsubscribeLink(subscriber.email)
       try {
         await transporter.sendMail({
-          from: `"MATCHA" <${process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER}>`,
+          from: `"MATCHA" <${process.env.SMTP_USER}>`,
           to: subscriber.email,
           subject,
           html: this.buildEmailHtml(bodyHtml, unsubscribeLink)
@@ -134,6 +134,17 @@ class NewsletterService {
     }
 
     return decoded.email
+  }
+
+  async deleteSubscriber(id) {
+    const { error } = await supabase
+      .from('newsletter_subscribers')
+      .delete()
+      .eq('id', id)
+
+    if (error) {
+      throw error
+    }
   }
 
   async getSubscribers() {

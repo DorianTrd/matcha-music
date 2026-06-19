@@ -87,6 +87,10 @@ const createReservation = async (req, res) => {
     return res.status(400).json({ error: 'Prénom, nom et email sont requis.' })
   }
 
+  if (message && message.length > 500) {
+    return res.status(400).json({ error: 'Le message ne peut pas dépasser 500 caractères.' })
+  }
+
   try {
     const allowedDays = await getAllowedDays()
 

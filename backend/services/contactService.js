@@ -40,6 +40,17 @@ class ContactService {
 
     return data
   }
+
+  async deleteMessage(id) {
+    const { error } = await supabase
+      .from('contact_messages')
+      .delete()
+      .eq('id', id)
+
+    if (error) {
+      throw error
+    }
+  }
 }
 
 module.exports = ContactService

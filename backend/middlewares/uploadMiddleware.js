@@ -1,10 +1,19 @@
 const multer = require('multer')
 const path = require('path')
+const os = require('os')
 const fs = require('fs')
 const crypto = require('crypto')
 
-const uploadDir = path.join(__dirname, '../uploads/blog')
-fs.mkdirSync(uploadDir, { recursive: true })
+const localUploadDir = path.join(__dirname, '../uploads/blog')
+let uploadDir = localUploadDir
+try {
+  fs.mkdirSync(localUploadDir, { recursive: true })
+} catch {
+  // Système de fichiers en lecture seule (ex: Vercel) — seul /tmp est inscriptible.
+  // ⚠️ /tmp est éphémère : les fichiers peuvent disparaître à tout moment en serverless.
+  // Solution durable à prévoir : migrer vers Supabase Storage.
+  uploadDir = os.tmpdir()
+}
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),

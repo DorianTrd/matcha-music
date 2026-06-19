@@ -89,4 +89,17 @@ const sendCampaign = async (req, res) => {
   }
 }
 
-module.exports = { subscribe, unsubscribe, getSubscribers, sendCampaign }
+// DELETE /api/newsletter/admin/:id (admin)
+const deleteSubscriber = async (req, res) => {
+  const { id } = req.params
+
+  try {
+    await newsletterService.deleteSubscriber(id)
+    return res.status(200).json({ message: 'Abonné supprimé.' })
+  } catch (err) {
+    console.error('Erreur deleteSubscriber:', err)
+    return res.status(500).json({ error: 'Erreur serveur.' })
+  }
+}
+
+module.exports = { subscribe, unsubscribe, getSubscribers, sendCampaign, deleteSubscriber }

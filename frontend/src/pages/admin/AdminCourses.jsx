@@ -72,6 +72,12 @@ const AdminCourses = () => {
     setReservations(prev => prev.map(r => r.id === id ? { ...r, status } : r))
   }
 
+  const deleteReservation = async (id) => {
+    if (!window.confirm('Supprimer cette réservation ?')) return
+    await fetch(`/api/courses/reservations/${id}`, { method: 'DELETE', headers })
+    setReservations(prev => prev.filter(r => r.id !== id))
+  }
+
   const replyToReservation = (reservation) => {
     const subject = encodeURIComponent('Réponse à votre demande de cours')
     const body = encodeURIComponent(`Bonjour ${reservation.first_name || ''},\n\n`)
@@ -137,18 +143,21 @@ const AdminCourses = () => {
                 </thead>
                 <tbody>
                   {reservations.map(r => (
-                    <tr key={r.id}>
+                    <tr key={r.id} style={{ verticalAlign: 'top' }}>
                       <td>{r.first_name} {r.last_name}</td>
                       <td>{r.email}</td>
                       <td>{r.phone || '—'}</td>
                       <td>{getPreferredDayLabel(r.preferred_date)}</td>
-                      <td style={{ maxWidth: '220px', whiteSpace: 'pre-wrap' }} title={r.message || ''}>{r.message || '—'}</td>
+                      <td style={{ maxWidth: '220px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>{r.message || '—'}</td>
                       <td><span className={`badge badge-${r.status}`}>{statusLabel[r.status]}</span></td>
-                      <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                        <button onClick={() => replyToReservation(r)} className="btn btn-primary" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Répondre</button>
-                        <button onClick={() => updateStatus(r.id, r.status === 'confirmed' ? 'pending' : 'confirmed')} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>
-                          {r.status === 'confirmed' ? 'Remettre en attente' : 'Marquer confirmé'}
-                        </button>
+                      <td>
+                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                          <button onClick={() => replyToReservation(r)} className="btn btn-primary" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Répondre</button>
+                          <button onClick={() => updateStatus(r.id, r.status === 'confirmed' ? 'pending' : 'confirmed')} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>
+                            {r.status === 'confirmed' ? 'Remettre en attente' : 'Marquer confirmé'}
+                          </button>
+                          <button onClick={() => deleteReservation(r.id)} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
+                        </div>
                       </td>
                     </tr>
                   ))}

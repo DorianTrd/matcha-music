@@ -27,6 +27,12 @@ export const AdminNewsletter = () => {
     const a = document.createElement('a'); a.href = url; a.download = 'abonnes-newsletter.csv'; a.click()
   }
 
+  const deleteSubscriber = async (id) => {
+    if (!window.confirm('Supprimer cet abonné ?')) return
+    await fetch(`/api/newsletter/admin/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
+    setSubscribers(prev => prev.filter(s => s.id !== id))
+  }
+
   const handleCampaignChange = (e) => setCampaign({ ...campaign, [e.target.name]: e.target.value })
 
   const handleSendCampaign = async (e) => {
@@ -97,16 +103,19 @@ export const AdminNewsletter = () => {
           {loading ? <p className="text-muted">Chargement...</p> : (
             <div className="admin-table-wrapper">
               <table className="admin-table">
-                <thead><tr><th>Prénom</th><th>Email</th><th>Date inscription</th></tr></thead>
+                <thead><tr><th>Prénom</th><th>Email</th><th>Date inscription</th><th>Actions</th></tr></thead>
                 <tbody>
                   {subscribers.map(s => (
                     <tr key={s.id}>
                       <td>{s.first_name || '—'}</td>
                       <td>{s.email}</td>
                       <td>{new Date(s.created_at).toLocaleDateString('fr-FR')}</td>
+                      <td>
+                        <button onClick={() => deleteSubscriber(s.id)} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
+                      </td>
                     </tr>
                   ))}
-                  {subscribers.length === 0 && <tr><td colSpan={3} style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>Aucun abonné</td></tr>}
+                  {subscribers.length === 0 && <tr><td colSpan={4} style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>Aucun abonné</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -145,6 +154,12 @@ export const AdminMessages = () => {
       body: JSON.stringify({ read: false })
     })
     setMessages(prev => prev.map(m => m.id === id ? { ...m, read: false } : m))
+  }
+
+  const deleteMessage = async (id) => {
+    if (!window.confirm('Supprimer ce message ?')) return
+    await fetch(`/api/contact/admin/messages/${id}`, { method: 'DELETE', headers })
+    setMessages(prev => prev.filter(m => m.id !== id))
   }
 
   const replyToMessage = (message) => {
@@ -191,6 +206,9 @@ export const AdminMessages = () => {
                         Marquer comme lu
                       </button>
                     )}
+                    <button onClick={() => deleteMessage(m.id)} className="btn btn-danger" style={{ fontSize: '0.8rem', padding: '0.3rem 0.75rem' }}>
+                      Supprimer
+                    </button>
                   </div>
                 </div>
               ))}
@@ -378,10 +396,12 @@ export const AdminBlog = () => {
                       <td>{p.category || '—'}</td>
                       <td><span className={`badge ${p.published ? 'badge-confirmed' : 'badge-pending'}`}>{p.published ? 'Publié' : 'Brouillon'}</span></td>
                       <td>{p.published_at ? new Date(p.published_at).toLocaleDateString('fr-FR') : '—'}</td>
-                      <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                        <button onClick={() => openEditForm(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Modifier</button>
-                        <button onClick={() => togglePublish(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>{p.published ? 'Dépublier' : 'Publier'}</button>
-                        <button onClick={() => handleDelete(p.id)} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
+                      <td>
+                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                          <button onClick={() => openEditForm(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Modifier</button>
+                          <button onClick={() => togglePublish(p)} className="btn btn-outline" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>{p.published ? 'Dépublier' : 'Publier'}</button>
+                          <button onClick={() => handleDelete(p.id)} className="btn btn-danger" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Supprimer</button>
+                        </div>
                       </td>
                     </tr>
                   ))}

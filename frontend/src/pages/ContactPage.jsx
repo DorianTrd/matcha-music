@@ -90,7 +90,8 @@ const ContactPage = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="message">Message *</label>
-                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={5} required />
+                <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={5} maxLength={1000} required />
+                <p className="text-muted" style={{ fontSize: '0.75rem', textAlign: 'right', marginTop: '0.25rem' }}>{form.message.length}/1000</p>
               </div>
               <button type="submit" className="btn btn-primary contact__submit" disabled={loading}>
                 {loading ? 'Envoi en cours...' : 'Envoyer le message'}
