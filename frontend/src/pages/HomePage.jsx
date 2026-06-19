@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger } from '../utils/gsap'
+import Seo from '../components/Seo'
 import './HomePage.css'
 
 const statsData = [
@@ -188,9 +188,11 @@ const HomePage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>MATCHA — Guitariste & Chanteur</title>
-      </Helmet>
+      <Seo
+        title="MATCHA — Guitariste & Chanteur"
+        description="MATCHA, musicien guitariste et chanteur indépendant en Savoie & Haute-Savoie."
+        path="/"
+      />
 
       {/* ────────────── HERO ────────────── */}
       <section className="hero">

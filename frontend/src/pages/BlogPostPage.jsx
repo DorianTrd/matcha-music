@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import './BlogPostPage.css'
 
 const BlogPostPage = () => {
@@ -39,13 +39,13 @@ const BlogPostPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{post.meta_title || post.title} — MATCHA</title>
-        <meta name="description" content={post.meta_description || post.excerpt || ''} />
-        <meta property="og:title" content={post.meta_title || post.title} />
-        <meta property="og:description" content={post.meta_description || post.excerpt || ''} />
-        <link rel="canonical" href={`https://matcha-music.fr/blog/${post.slug}`} />
-      </Helmet>
+      <Seo
+        title={`${post.meta_title || post.title} — MATCHA`}
+        description={post.meta_description || post.excerpt || ''}
+        path={`/blog/${post.slug}`}
+        image={post.image_url || undefined}
+        type="article"
+      />
 
       <article className="blog-post">
         <div className="container blog-post__container">

@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PageHero from '../components/PageHero'
+import Seo from '../components/Seo'
 import './BlogPage.css'
 
 const BlogPage = () => {
@@ -43,10 +43,11 @@ const BlogPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Blog — MATCHA | Concerts, Guitare & Actualités</title>
-        <meta name="description" content="Suivez l'actualité de MATCHA : dates de concerts, conseils guitare, coulisses de la musique indépendante en Savoie et Haute-Savoie." />
-      </Helmet>
+      <Seo
+        title="Blog — MATCHA | Concerts, Guitare & Actualités"
+        description="Suivez l'actualité de MATCHA : dates de concerts, conseils guitare, coulisses de la musique indépendante en Savoie et Haute-Savoie."
+        path="/blog"
+      />
 
       <PageHero pageName="blog" />
 

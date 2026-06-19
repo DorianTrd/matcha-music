@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Helmet } from 'react-helmet-async'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PageHero from '../components/PageHero'
+import Seo from '../components/Seo'
 import './ConcertsPage.css'
 
 const ConcertsPage = () => {
@@ -31,10 +31,11 @@ const ConcertsPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Concerts & Dates — MATCHA Guitariste Savoie</title>
-        <meta name="description" content="Retrouvez toutes les dates de concerts de MATCHA en Savoie, Haute-Savoie et Auvergne-Rhône-Alpes." />
-      </Helmet>
+      <Seo
+        title="Concerts & Dates — MATCHA Guitariste Savoie"
+        description="Retrouvez toutes les dates de concerts de MATCHA en Savoie, Haute-Savoie et Auvergne-Rhône-Alpes."
+        path="/concerts"
+      />
 
       <PageHero pageName="concerts" />
 

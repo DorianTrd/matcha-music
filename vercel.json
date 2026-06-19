@@ -19,6 +19,10 @@
       "dest": "backend/app.js"
     },
     {
+      "src": "/sitemap.xml",
+      "dest": "backend/app.js"
+    },
+    {
       "src": "/(.*)",
       "dest": "frontend/dist/$1"
     }

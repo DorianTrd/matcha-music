@@ -62,6 +62,9 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', project: 'MATCHA Music API', version: '1.0.0' })
 })
 
+// Sitemap SEO (généré dynamiquement avec les articles de blog publiés)
+app.get('/sitemap.xml', require('./controllers/sitemapController').getSitemap)
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ error: 'Route introuvable.' })

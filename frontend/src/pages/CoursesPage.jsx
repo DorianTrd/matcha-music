@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Helmet } from 'react-helmet-async'
 import { gsap, ScrollTrigger } from '../utils/gsap'
 import PageHero from '../components/PageHero'
+import Seo from '../components/Seo'
 import './CoursesPage.css'
 
 const allWeekDays = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
@@ -73,10 +73,11 @@ const CoursesPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Cours de Guitare — MATCHA | Savoie & Haute-Savoie</title>
-        <meta name="description" content="Prenez des cours de guitare avec Mathieu (MATCHA), musicien en Savoie et Haute-Savoie. Débutants et confirmés. Guitare acoustique, folk, chanson." />
-      </Helmet>
+      <Seo
+        title="Cours de Guitare — MATCHA | Savoie & Haute-Savoie"
+        description="Prenez des cours de guitare avec Mathieu (MATCHA), musicien en Savoie et Haute-Savoie. Débutants et confirmés. Guitare acoustique, folk, chanson."
+        path="/cours-guitare"
+      />
 
       <PageHero pageName="cours" />
 
