@@ -102,4 +102,25 @@ const deleteSubscriber = async (req, res) => {
   }
 }
 
-module.exports = { subscribe, unsubscribe, getSubscribers, sendCampaign, deleteSubscriber }
+// POST /api/newsletter/webhook/brevo?secret=xxx (appelé par Brevo, pas par l'admin)
+const SUPPRESSION_EVENTS = ['unsubscribed', 'hardBounce', 'blocked', 'spam', 'invalid']
+
+const brevoWebhook = async (req, res) => {
+  if (req.query.secret !== process.env.BREVO_WEBHOOK_SECRET) {
+    return res.status(401).json({ error: 'Secret invalide.' })
+  }
+
+  const { event, email } = req.body || {}
+
+  try {
+    if (email && SUPPRESSION_EVENTS.includes(event)) {
+      await newsletterService.deleteByEmail(email)
+    }
+    return res.status(200).json({ received: true })
+  } catch (err) {
+    console.error('Erreur brevoWebhook:', err)
+    return res.status(200).json({ received: true })
+  }
+}
+
+module.exports = { subscribe, unsubscribe, getSubscribers, sendCampaign, deleteSubscriber, brevoWebhook }

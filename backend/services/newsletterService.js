@@ -33,7 +33,7 @@ class NewsletterService {
 
     try {
       await transporter.sendMail({
-        from: `"MATCHA" <${process.env.SMTP_USER}>`,
+        from: `"MATCHA" <${process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER}>`,
         to: email,
         subject: 'Bienvenue dans la newsletter de MATCHA 🎸',
         html: this.buildEmailHtml(body, unsubscribeLink)
@@ -54,7 +54,7 @@ class NewsletterService {
       const unsubscribeLink = this.buildUnsubscribeLink(subscriber.email)
       try {
         await transporter.sendMail({
-          from: `"MATCHA" <${process.env.SMTP_USER}>`,
+          from: `"MATCHA" <${process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER}>`,
           to: subscriber.email,
           subject,
           html: this.buildEmailHtml(bodyHtml, unsubscribeLink)
@@ -134,6 +134,17 @@ class NewsletterService {
     }
 
     return decoded.email
+  }
+
+  async deleteByEmail(email) {
+    const { error } = await supabase
+      .from('newsletter_subscribers')
+      .delete()
+      .eq('email', email.toLowerCase())
+
+    if (error) {
+      throw error
+    }
   }
 
   async deleteSubscriber(id) {
