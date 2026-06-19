@@ -60,6 +60,9 @@ const createPost = async (req, res) => {
     return res.status(201).json(data)
   } catch (err) {
     console.error('Erreur createPost:', err)
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'Ce slug est déjà utilisé par un autre article. Modifiez-le et réessayez.' })
+    }
     return res.status(500).json({ error: 'Erreur serveur.' })
   }
 }
@@ -92,6 +95,9 @@ const updatePost = async (req, res) => {
     return res.status(200).json(data)
   } catch (err) {
     console.error('Erreur updatePost:', err)
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'Ce slug est déjà utilisé par un autre article. Modifiez-le et réessayez.' })
+    }
     return res.status(500).json({ error: 'Erreur serveur.' })
   }
 }

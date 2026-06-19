@@ -152,6 +152,7 @@ export const AdminBlog = () => {
   const [form, setForm] = useState({ title: '', slug: '', content: '', category: '', published: false, author_name: 'MATCHA' })
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(null)
+  const [formError, setFormError] = useState('')
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
   const emptyForm = { title: '', slug: '', content: '', category: '', published: false, author_name: 'MATCHA' }
@@ -161,6 +162,7 @@ export const AdminBlog = () => {
     setEditingId(null)
     setImageFile(null)
     setImagePreview(null)
+    setFormError('')
   }
 
   const fetchPosts = () => {
@@ -202,11 +204,13 @@ export const AdminBlog = () => {
     })
     setImageFile(null)
     setImagePreview(post.image_url || null)
+    setFormError('')
     setShowForm(true)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setFormError('')
 
     const url = editingId ? `/api/blog/admin/${editingId}` : '/api/blog/admin'
     const method = editingId ? 'PUT' : 'POST'
@@ -227,6 +231,9 @@ export const AdminBlog = () => {
       setShowForm(false)
       resetForm()
       fetchPosts()
+    } else {
+      const data = await res.json().catch(() => ({}))
+      setFormError(data.error || 'Une erreur est survenue, vérifiez les champs.')
     }
   }
 
@@ -259,6 +266,7 @@ export const AdminBlog = () => {
           {showForm && (
             <form onSubmit={handleSubmit} style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.5rem', marginBottom: '2rem' }}>
               <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>{editingId ? 'Modifier l’article' : 'Nouvel article'}</h2>
+              {formError && <div className="alert alert-error" style={{ marginBottom: '1rem' }}>{formError}</div>}
               <div className="form-group"><label>Titre *</label><input name="title" value={form.title} onChange={handleChange} required /></div>
               <div className="form-row">
                 <div className="form-group"><label>Slug (URL)</label><input name="slug" value={form.slug} onChange={handleChange} /></div>
