@@ -9,7 +9,7 @@
       "src": "frontend/package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "frontend/dist"
+        "distDir": "dist"
       }
     }
   ],
@@ -23,8 +23,16 @@
       "dest": "backend/app.js"
     },
     {
+      "src": "/(assets|images)/(.*)",
+      "dest": "frontend/$1/$2"
+    },
+    {
+      "src": "/(favicon\\.png|robots\\.txt)",
+      "dest": "frontend/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "frontend/dist/$1"
+      "dest": "frontend/index.html"
     }
   ]
 }

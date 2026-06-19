@@ -133,7 +133,7 @@ const AdminCourses = () => {
             <div className="admin-table-wrapper">
               <table className="admin-table">
                 <thead>
-                  <tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Jour souhaité</th><th>Statut</th><th>Actions</th></tr>
+                  <tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Jour souhaité</th><th>Message</th><th>Statut</th><th>Actions</th></tr>
                 </thead>
                 <tbody>
                   {reservations.map(r => (
@@ -142,6 +142,7 @@ const AdminCourses = () => {
                       <td>{r.email}</td>
                       <td>{r.phone || '—'}</td>
                       <td>{getPreferredDayLabel(r.preferred_date)}</td>
+                      <td style={{ maxWidth: '220px', whiteSpace: 'pre-wrap' }} title={r.message || ''}>{r.message || '—'}</td>
                       <td><span className={`badge badge-${r.status}`}>{statusLabel[r.status]}</span></td>
                       <td style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                         <button onClick={() => replyToReservation(r)} className="btn btn-primary" style={{ fontSize: '0.7rem', padding: '0.3rem 0.6rem' }}>Répondre</button>
@@ -152,7 +153,7 @@ const AdminCourses = () => {
                     </tr>
                   ))}
                   {reservations.length === 0 && (
-                    <tr><td colSpan={6} style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>Aucune réservation</td></tr>
+                    <tr><td colSpan={7} style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>Aucune réservation</td></tr>
                   )}
                 </tbody>
               </table>
