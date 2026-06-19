@@ -8,6 +8,10 @@ export const AdminNewsletter = () => {
   const { token } = useAuth()
   const [subscribers, setSubscribers] = useState([])
   const [loading, setLoading] = useState(true)
+  const [showCampaignForm, setShowCampaignForm] = useState(false)
+  const [campaign, setCampaign] = useState({ subject: '', message: '' })
+  const [sending, setSending] = useState(false)
+  const [campaignResult, setCampaignResult] = useState(null)
 
   useEffect(() => {
     fetch('/api/newsletter/subscribers', { headers: { Authorization: `Bearer ${token}` } })
@@ -23,6 +27,35 @@ export const AdminNewsletter = () => {
     const a = document.createElement('a'); a.href = url; a.download = 'abonnes-newsletter.csv'; a.click()
   }
 
+  const handleCampaignChange = (e) => setCampaign({ ...campaign, [e.target.name]: e.target.value })
+
+  const handleSendCampaign = async (e) => {
+    e.preventDefault()
+    if (!window.confirm(`Envoyer cette newsletter à ${subscribers.length} abonné(s) ? Cette action est irréversible.`)) return
+
+    setSending(true)
+    setCampaignResult(null)
+    try {
+      const res = await fetch('/api/newsletter/admin/send', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(campaign)
+      })
+      const data = await res.json()
+      if (res.ok) {
+        setCampaignResult({ type: 'success', text: data.message })
+        setCampaign({ subject: '', message: '' })
+        setShowCampaignForm(false)
+      } else {
+        setCampaignResult({ type: 'error', text: data.error || 'Une erreur est survenue.' })
+      }
+    } catch {
+      setCampaignResult({ type: 'error', text: 'Impossible de contacter le serveur.' })
+    } finally {
+      setSending(false)
+    }
+  }
+
   return (
     <>
       <Helmet><title>Newsletter — Admin MATCHA</title><meta name="robots" content="noindex" /></Helmet>
@@ -32,8 +65,35 @@ export const AdminNewsletter = () => {
               <h1>Newsletter</h1>
               <p className="text-muted">{subscribers.length} abonné(s) actif(s)</p>
             </div>
-            <button className="btn btn-outline" onClick={exportCSV}>⬇ Exporter CSV</button>
+            <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <button className="btn btn-outline" onClick={exportCSV}>⬇ Exporter CSV</button>
+              <button className="btn btn-primary" onClick={() => setShowCampaignForm((prev) => !prev)}>
+                {showCampaignForm ? 'Annuler' : '✉ Composer une newsletter'}
+              </button>
+            </div>
           </div>
+
+          {campaignResult && (
+            <div className={`alert alert-${campaignResult.type}`} style={{ marginBottom: '1.5rem' }}>{campaignResult.text}</div>
+          )}
+
+          {showCampaignForm && (
+            <form onSubmit={handleSendCampaign} style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.5rem', marginBottom: '2rem' }}>
+              <h2 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Nouvelle newsletter</h2>
+              <div className="form-group">
+                <label>Sujet *</label>
+                <input name="subject" value={campaign.subject} onChange={handleCampaignChange} required />
+              </div>
+              <div className="form-group">
+                <label>Message *</label>
+                <textarea name="message" value={campaign.message} onChange={handleCampaignChange} rows={8} required />
+              </div>
+              <button type="submit" className="btn btn-primary" disabled={sending}>
+                {sending ? 'Envoi en cours...' : `Envoyer à ${subscribers.length} abonné(s)`}
+              </button>
+            </form>
+          )}
+
           {loading ? <p className="text-muted">Chargement...</p> : (
             <div className="admin-table-wrapper">
               <table className="admin-table">
