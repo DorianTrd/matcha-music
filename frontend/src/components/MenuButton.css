@@ -99,7 +99,8 @@
   background: #023047;
   overflow-y: auto;
   pointer-events: none;
-  /* GSAP controls translateX; is-open enables clicks */
+  transform: translateX(100%);
+  /* hidden by default in CSS to avoid a flash before GSAP hydrates; GSAP then controls translateX */
 }
 
 .menu-overlay.is-open {
