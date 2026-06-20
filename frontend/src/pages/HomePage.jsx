@@ -24,7 +24,10 @@ const HomePage = () => {
   ]
   const slides = [...baseSlides, baseSlides[0]]
 
-  const [activeSlide, setActiveSlide] = useState(0)
+  const [activeSlide, setActiveSlide] = useState(() => {
+    const stored = Number(sessionStorage.getItem('hero-slide'))
+    return Number.isInteger(stored) && stored >= 0 && stored < baseSlides.length ? stored : 0
+  })
   const [isTransitioning, setIsTransitioning] = useState(true)
   const [nlEmail, setNlEmail] = useState('')
   const [nlFirstName, setNlFirstName] = useState('')
@@ -50,6 +53,10 @@ const HomePage = () => {
     document.addEventListener('visibilitychange', onVisibility)
     return () => { stop(); document.removeEventListener('visibilitychange', onVisibility) }
   }, [])
+
+  useEffect(() => {
+    sessionStorage.setItem('hero-slide', String(activeSlide % baseSlides.length))
+  }, [activeSlide])
 
   useEffect(() => {
     if (activeSlide === slides.length - 1) {
