@@ -62,6 +62,16 @@
   .video-card[data-offset='1'] {
     display: none;
   }
+
+  .video-carousel {
+    gap: 0.5rem;
+  }
+
+  .video-carousel__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
 }
 
 /* Sur mobile le titre prend moins de place : la grosse marge négative (calée pour desktop)
