@@ -42,7 +42,7 @@ const Footer = () => {
           </div>
 
           <div className="footer__col">
-            <h4 className="footer__col-title">Navigation</h4>
+            <h3 className="footer__col-title">Navigation</h3>
             <nav className="footer__nav">
               <Link to="/concerts">Concerts</Link>
               <Link to="/cours-guitare">Cours de guitare</Link>
@@ -52,7 +52,7 @@ const Footer = () => {
           </div>
 
           <div className="footer__col">
-            <h4 className="footer__col-title">Contact</h4>
+            <h3 className="footer__col-title">Contact</h3>
             <nav className="footer__nav">
               <Link to="/contact">Envoyer un message</Link>
               <Link to="/concerts">Réserver pour un concert</Link>

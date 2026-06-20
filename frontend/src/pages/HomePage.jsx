@@ -227,6 +227,7 @@ const HomePage = () => {
                 key={index}
                 className={`hero__dot ${index === activeSlide % baseSlides.length ? 'is-active' : ''}`}
                 onClick={() => setActiveSlide(index)}
+                aria-label={`Aller à la diapositive ${index + 1}`}
               />
             ))}
           </div>

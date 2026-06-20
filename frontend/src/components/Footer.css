@@ -78,7 +78,7 @@
   font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #219EBC;
+  color: #3DB3CE;
   margin-bottom: 1.1rem;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .footer__bottom p {
-  color: rgba(142, 202, 230, 0.4);
+  color: rgba(142, 202, 230, 0.75);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
