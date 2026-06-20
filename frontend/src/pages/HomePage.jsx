@@ -163,7 +163,10 @@ const HomePage = () => {
       start: 'top 88%',
       onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }),
     })
-    return () => st.kill()
+    // Le carousel vidéo (au-dessus) charge ses données en async et décale cette section
+    // une fois rendu : on recalcule la position du déclencheur une fois ce chargement passé.
+    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 1500)
+    return () => { st.kill(); clearTimeout(refreshTimer) }
   }, [])
 
   const handleNlSubmit = async (e) => {
@@ -307,7 +310,7 @@ const HomePage = () => {
         <div className="container">
           <div className="nl-inner">
             <div className="nl-text">
-              <p className="page-label" style={{ color: 'rgba(142,202,230,0.7)' }}>Newsletter</p>
+              <p className="page-label">Newsletter</p>
               <h2 className="nl-title">Restez dans la boucle</h2>
               <p className="nl-desc">
                 Concerts, nouvelles sorties, coulisses : recevez les actus de MATCHA
