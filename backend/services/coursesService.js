@@ -1,5 +1,7 @@
 const supabase = require('../config/supabase')
+const NotificationService = require('./notificationService')
 
+const notificationService = new NotificationService()
 const isMissingTableError = (error) => error?.code === '42P01'
 
 class CoursesService {
@@ -64,6 +66,20 @@ class CoursesService {
     if (error) {
       throw error
     }
+
+    await notificationService.notifyAdmin(
+      'Nouvelle demande de cours de guitare — MATCHA',
+      `
+        <p>Nouvelle demande de réservation de cours :</p>
+        <ul>
+          <li><strong>Nom :</strong> ${first_name} ${last_name}</li>
+          <li><strong>Email :</strong> ${email}</li>
+          <li><strong>Téléphone :</strong> ${phone || '—'}</li>
+          <li><strong>Jour souhaité :</strong> ${preferred_date || '—'}</li>
+        </ul>
+        ${message ? `<p><strong>Message :</strong><br>${message.replace(/\n/g, '<br>')}</p>` : ''}
+      `
+    )
 
     return data
   }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger } from '../utils/gsap'
 import PageHero from '../components/PageHero'
 import Seo from '../components/Seo'
+import PhoneInput from '../components/PhoneInput'
 import './CoursesPage.css'
 
 const allWeekDays = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
@@ -167,7 +168,7 @@ const CoursesPage = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="phone">Téléphone</label>
-                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} />
+                <PhoneInput id="phone" value={form.phone} onChange={(value) => setForm({ ...form, phone: value })} />
               </div>
               <div className="form-group">
                 <label htmlFor="preferred_date">Jour de la semaine préféré</label>

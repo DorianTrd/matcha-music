@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PageHero from '../components/PageHero'
 import Seo from '../components/Seo'
+import PhoneInput from '../components/PhoneInput'
 import './ContactPage.css'
 
 const ContactPage = () => {
@@ -76,7 +77,7 @@ const ContactPage = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="phone">Téléphone (optionnel)</label>
-                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} />
+                <PhoneInput id="phone" value={form.phone} onChange={(value) => setForm({ ...form, phone: value })} />
               </div>
               <div className="form-group">
                 <label htmlFor="subject">Objet</label>
