@@ -13,14 +13,14 @@ const statsData = [
 
 const HomePage = () => {
   const baseSlides = [
-    { image: '/images/mathieu4.webp', position: 'center' },
-    { image: '/images/mathieu3.webp', position: 'top center' },
-    { image: '/images/mathieu6.webp', position: 'center 48%' },
-    { image: '/images/mathieu9.webp', position: 'center 30%' },
-    { image: '/images/mathieu11.webp', position: 'center' },
-    { image: '/images/mathieu13.webp', position: 'center' },
-    { image: '/images/mathieu10.webp', position: 'center' },
-    { image: '/images/mathieu14.webp', position: 'center 30%' },
+    { image: '/images/mathieu4.jfif', position: 'center' },
+    { image: '/images/mathieu3.jfif', position: 'top center' },
+    { image: '/images/mathieu6.jfif', position: 'center 48%' },
+    { image: '/images/mathieu9.jfif', position: 'center 30%' },
+    { image: '/images/mathieu11.jfif', position: 'center' },
+    { image: '/images/mathieu13.jfif', position: 'center' },
+    { image: '/images/mathieu10.jfif', position: 'center' },
+    { image: '/images/mathieu14.jfif', position: 'center 30%' },
   ]
   const slides = [...baseSlides, baseSlides[0]]
 
@@ -271,7 +271,7 @@ const HomePage = () => {
             </div>
             <div className="bio-image-wrap">
               <img
-                src="/images/mathieu.webp"
+                src="/images/mathieu.jfif"
                 alt="Mathieu – MATCHA Guitariste"
                 className="bio-image"
               />
