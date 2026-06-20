@@ -53,6 +53,7 @@ app.use('/api/courses', require('./routes/coursesRoutes'))
 app.use('/api/newsletter', require('./routes/newsletterRoutes'))
 app.use('/api/blog', require('./routes/blogRoutes'))
 app.use('/api/contact', require('./routes/contactRoutes'))
+app.use('/api/youtube', require('./routes/youtubeRoutes'))
 
 // Fichiers statiques (images uploadées depuis l'admin)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))

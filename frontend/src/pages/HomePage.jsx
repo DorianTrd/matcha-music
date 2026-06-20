@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger } from '../utils/gsap'
 import Seo from '../components/Seo'
+import VideoCarousel from '../components/VideoCarousel'
 import './HomePage.css'
 
 const statsData = [
@@ -270,6 +271,9 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* ────────────── VIDÉOS ────────────── */}
+      <VideoCarousel />
 
       {/* ────────────── STATS ────────────── */}
       <div ref={statsRef} className="stats-band">

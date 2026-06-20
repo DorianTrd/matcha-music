@@ -184,7 +184,7 @@
 ================================================================ */
 
 .bio-section {
-  padding: var(--spacing-lg) 0;
+  padding: var(--spacing-lg) 0 var(--spacing-sm);
 }
 
 .bio-grid {
