@@ -70,6 +70,14 @@
   }
 }
 
+/* Sur mobile le titre prend moins de place : la grosse marge négative (calée pour desktop)
+   fait chevaucher le carrousel sur le texte, donc on la neutralise sous 700px. */
+@media (max-width: 700px) {
+  .video-carousel {
+    margin-top: 1rem;
+  }
+}
+
 .video-card img,
 .video-card iframe {
   width: 100%;
