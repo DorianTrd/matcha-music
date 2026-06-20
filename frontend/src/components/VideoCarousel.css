@@ -41,12 +41,6 @@
   box-shadow: 0 12px 32px rgba(2, 48, 71, 0.18);
 }
 
-.video-card--empty {
-  visibility: hidden;
-  cursor: default;
-  box-shadow: none;
-}
-
 .video-card--active {
   width: clamp(235px, 27vw, 300px);
   z-index: 2;

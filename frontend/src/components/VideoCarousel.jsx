@@ -47,7 +47,8 @@ const VideoCarousel = () => {
   if (videos.length === 0) return null
 
   const goTo = (index) => {
-    setActiveIndex(Math.max(0, Math.min(videos.length - 1, index)))
+    const len = videos.length
+    setActiveIndex(((index % len) + len) % len)
     setPlayingId(null)
   }
 
@@ -65,7 +66,7 @@ const VideoCarousel = () => {
             type="button"
             className="video-carousel__arrow video-carousel__arrow--prev"
             onClick={() => goTo(activeIndex - 1)}
-            disabled={activeIndex === 0}
+            disabled={videos.length <= 1}
             aria-label="Vidéo précédente"
           >
             ‹
@@ -73,19 +74,15 @@ const VideoCarousel = () => {
 
           <div className="video-carousel__track">
             {SLOT_OFFSETS.map(offset => {
-              const index = activeIndex + offset
+              const len = videos.length
+              const index = ((activeIndex + offset) % len + len) % len
               const video = videos[index]
               const isActive = offset === 0
-
-              if (!video) {
-                return <div key={offset} className="video-card video-card--empty" data-offset={offset} />
-              }
-
               const isPlaying = isActive && playingId === video.id
 
               return (
                 <div
-                  key={video.id}
+                  key={offset}
                   data-offset={offset}
                   className={`video-card ${isActive ? 'video-card--active' : 'video-card--side'}`}
                   onClick={() => (isActive ? setPlayingId(video.id) : goTo(index))}
@@ -112,7 +109,7 @@ const VideoCarousel = () => {
             type="button"
             className="video-carousel__arrow video-carousel__arrow--next"
             onClick={() => goTo(activeIndex + 1)}
-            disabled={activeIndex === videos.length - 1}
+            disabled={videos.length <= 1}
             aria-label="Vidéo suivante"
           >
             ›
