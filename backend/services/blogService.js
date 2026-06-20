@@ -1,6 +1,35 @@
+const crypto = require('crypto')
 const supabase = require('../config/supabase')
 
+const BLOG_IMAGES_BUCKET = 'blog-images'
+
 class BlogService {
+  async uploadImage(file) {
+    const ext = (file.originalname.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg'
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${ext}`
+
+    const { error } = await supabase.storage
+      .from(BLOG_IMAGES_BUCKET)
+      .upload(filename, file.buffer, { contentType: file.mimetype })
+
+    if (error) {
+      throw error
+    }
+
+    const { data } = supabase.storage.from(BLOG_IMAGES_BUCKET).getPublicUrl(filename)
+    return data.publicUrl
+  }
+
+  async deleteImage(imageUrl) {
+    if (!imageUrl) return
+    const marker = `/${BLOG_IMAGES_BUCKET}/`
+    const idx = imageUrl.indexOf(marker)
+    if (idx === -1) return
+
+    const filename = imageUrl.slice(idx + marker.length)
+    await supabase.storage.from(BLOG_IMAGES_BUCKET).remove([filename])
+  }
+
   buildExcerpt(content) {
     if (!content) {
       return null

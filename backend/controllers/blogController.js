@@ -1,5 +1,3 @@
-const fs = require('fs')
-const path = require('path')
 const BlogService = require('../services/blogService')
 
 const blogService = new BlogService()
@@ -51,11 +49,11 @@ const createPost = async (req, res) => {
     title, slug, content, excerpt, meta_title, meta_description, category, author_name,
     published: published === true || published === 'true',
   }
-  if (req.file) {
-    payload.image_url = `/uploads/blog/${req.file.filename}`
-  }
-
   try {
+    if (req.file) {
+      payload.image_url = await blogService.uploadImage(req.file)
+    }
+
     const data = await blogService.createPost(payload)
     return res.status(201).json(data)
   } catch (err) {
@@ -83,10 +81,9 @@ const updatePost = async (req, res) => {
   try {
     if (req.file) {
       const existing = await blogService.getPostById(id)
-      payload.image_url = `/uploads/blog/${req.file.filename}`
+      payload.image_url = await blogService.uploadImage(req.file)
       if (existing?.image_url) {
-        const oldPath = path.join(__dirname, '../', existing.image_url)
-        fs.unlink(oldPath, () => {})
+        await blogService.deleteImage(existing.image_url)
       }
     }
 
@@ -110,8 +107,7 @@ const deletePost = async (req, res) => {
     const existing = await blogService.getPostById(id)
     await blogService.deletePost(id)
     if (existing?.image_url) {
-      const imagePath = path.join(__dirname, '../', existing.image_url)
-      fs.unlink(imagePath, () => {})
+      await blogService.deleteImage(existing.image_url)
     }
     return res.status(200).json({ message: 'Article supprimé.' })
   } catch (err) {
