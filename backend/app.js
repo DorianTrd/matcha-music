@@ -81,9 +81,11 @@ app.use((err, req, res, next) => {
 // Démarrage
 // ================================
 const PORT = process.env.PORT || 3001
-app.listen(PORT, () => {
-  console.log(`✅ MATCHA API démarrée sur http://localhost:${PORT}`)
-  console.log(`📋 Environnement: ${process.env.NODE_ENV || 'development'}`)
-})
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`✅ MATCHA API démarrée sur http://localhost:${PORT}`)
+    console.log(`📋 Environnement: ${process.env.NODE_ENV || 'development'}`)
+  })
+}
 
 module.exports = app
