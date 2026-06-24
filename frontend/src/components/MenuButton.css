@@ -122,18 +122,18 @@
 .menu-overlay__brand {
   padding-top: 3.5rem;
   margin-bottom: clamp(2rem, 6vh, 4rem);
-  text-decoration: none;
-  cursor: pointer;
 }
 
 .menu-overlay__brand-name {
-  display: block;
+  display: inline-block;
   font-family: 'Instrument Serif', Georgia, serif;
   font-size: clamp(3.5rem, 10vw, 7rem);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: #FFB703;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .menu-overlay__brand-sub {
