@@ -78,10 +78,10 @@ const MenuButton = () => {
       <div ref={overlayRef} className={`menu-overlay${isOpen ? ' is-open' : ''}`}>
         <div className="menu-overlay__content">
 
-          <div ref={brandRef} className="menu-overlay__brand">
+          <Link to="/" onClick={handleClose} ref={brandRef} className="menu-overlay__brand">
             <span className="menu-overlay__brand-name">MATCHA</span>
             <span className="menu-overlay__brand-sub">Guitariste &amp; Chanteur</span>
-          </div>
+          </Link>
 
           <nav className="menu-overlay__nav">
             {navLinks.map((link, i) => (

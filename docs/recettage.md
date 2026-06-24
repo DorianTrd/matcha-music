@@ -132,9 +132,9 @@ Valider que l'ensemble des fonctionnalités du site et de l'API répondent aux a
 ### Performance
 | Test | Objectif | Résultat | ✅/❌ |
 |------|----------|----------|-------|
-| Google PageSpeed (mobile) | > 85/100 | | |
-| Google PageSpeed (desktop) | > 90/100 | | |
-| Temps de chargement initial | < 3s | | |
+| Google PageSpeed (desktop) | > 90/100 | 98/100 (Performance), 91/100 (Accessibilité), 100/100 (Bonnes pratiques), 100/100 (SEO) | ✅ |
+| Google PageSpeed (mobile) | > 85/100 | Audit initial : FCP 2,8s / LCP 4,4s / SI 4,6s (connexion 4G lente simulée). Plusieurs correctifs appliqués depuis (code-splitting des routes : bundle JS principal réduit de 174 Ko à 112 Ko ; correction d'un débordement horizontal sur mobile). Score global mobile à remesurer après ces correctifs | ⚠️ À reconfirmer |
+| Temps de chargement initial | < 3s | 0,7s (FCP/LCP) en desktop | ✅ (desktop) |
 
 ---
 

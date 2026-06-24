@@ -91,21 +91,21 @@ const CoursesPage = () => {
             <div className="courses__intro">
               <h2>Comment ça se passe ?</h2>
               <p>
-                J'enseigne la guitare depuis plusieurs années, en parallèle de ma vie de musicien
+                J'enseigne la guitare et le ukulélé depuis plusieurs années, en parallèle de ma vie de musicien
                 sur scène. Chaque élève est différent, je m'adapte à ce que vous voulez faire,
                 pas l'inverse. Que vous ayez envie de jouer vos chansons préférées, d'explorer
-                le fingerpicking ou d'écrire vos propres morceaux, on part de là.
+                l'arpège ou d'écrire vos propres morceaux, on part de là.
               </p>
               <p>
                 Les cours se déroulent à domicile en Savoie et Haute-Savoie, ou en visio selon
-                votre préférence. Durée habituelle : 45 min à 1h selon l'âge et le niveau.
+                votre préférence. Durée habituelle : 30, 45 ou 60 min selon l'âge et le niveau.
               </p>
             </div>
 
             <div className="courses__pills">
               <span className="courses__pill">Guitare acoustique</span>
               <span className="courses__pill">Folk &amp; chanson</span>
-              <span className="courses__pill">Fingerpicking</span>
+              <span className="courses__pill">Arpège</span>
               <span className="courses__pill">Composition</span>
               <span className="courses__pill">Tous niveaux</span>
               <span className="courses__pill">Dès 8 ans</span>
