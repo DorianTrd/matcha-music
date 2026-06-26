@@ -76,7 +76,7 @@ const CoursesPage = () => {
     <>
       <Seo
         title="Cours de Guitare — MATCHA | Savoie & Haute-Savoie"
-        description="Prenez des cours de guitare avec Mathieu (MATCHA), musicien en Savoie et Haute-Savoie. Débutants et confirmés. Guitare acoustique, folk, chanson."
+        description="Prenez des cours de guitare avec Mathieu (MATCHA), musicien en Savoie et Haute-Savoie. Débutants et confirmés. Guitare acoustique, jazz, chanson."
         path="/cours-guitare"
       />
 
@@ -103,12 +103,11 @@ const CoursesPage = () => {
             </div>
 
             <div className="courses__pills">
-              <span className="courses__pill">Guitare acoustique</span>
-              <span className="courses__pill">Folk &amp; chanson</span>
+              <span className="courses__pill">Guitare & ukulélé</span>
+              <span className="courses__pill">Jazz &amp; chanson</span>
               <span className="courses__pill">Arpège</span>
               <span className="courses__pill">Composition</span>
               <span className="courses__pill">Tous niveaux</span>
-              <span className="courses__pill">Dès 8 ans</span>
             </div>
 
             <div className="courses__details">
@@ -119,15 +118,6 @@ const CoursesPage = () => {
                 <div>
                   <strong>Déplacement à domicile</strong>
                   <p>Savoie &amp; Haute-Savoie, ou en visioconférence</p>
-                </div>
-              </div>
-              <div className="courses__detail-row">
-                <div className="courses__detail-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
-                <div>
-                  <strong>45 min à 1h par séance</strong>
-                  <p>Rythme hebdomadaire conseillé, ajustable selon vos disponibilités</p>
                 </div>
               </div>
               <div className="courses__detail-row">

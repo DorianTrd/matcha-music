@@ -259,13 +259,13 @@ const HomePage = () => {
               <h2 className="bio-title">Mathieu,<br />alias MATCHA</h2>
               <div className="section-divider" />
               <p className="bio-text">
-                Guitariste et chanteur originaire de Savoie, Mathieu mêle Jazz, Soul et Pop
-                acoustique pour créer une musique intimiste et enveloppante. Depuis 2024, il
-                parcourt les scènes de Savoie et Haute-Savoie, entre plaines et montagnes, apportant chaleur et émotion
+                Guitariste et chanteur originaire de Savoie, je mêle Jazz, Soul et Pop
+                acoustique pour créer une musique intimiste et enveloppante. Depuis 2024, Je
+                parcours les scènes de Savoie et Haute-Savoie, entre plaines et montagnes, apportant chaleur et émotion
                 à chaque concert.
               </p>
               <p className="bio-text">
-                Passionné par la transmission musicale, il propose également des cours de
+                Passionné par la transmission musicale, je propose également des cours de
                 guitare et de ukulélé pour tous niveaux, avec une pédagogie bienveillante et adaptée à chaque élève.
               </p>
               <Link to="/contact" className="btn btn-primary">
