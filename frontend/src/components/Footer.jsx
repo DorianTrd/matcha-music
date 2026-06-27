@@ -71,6 +71,7 @@ const Footer = () => {
               Dorian TARDIEU
             </a>.
           </p>
+          <Link to="/politique-de-confidentialite" className="footer__legal-link">Politique de confidentialité</Link>
           <div className="footer__bottom-line" />
         </div>
       </div>

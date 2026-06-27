@@ -14,6 +14,7 @@ const CoursesPage = lazy(() => import('./pages/CoursesPage'))
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 
 // Pages admin : jamais nécessaires pour les visiteurs du site, toujours chargées à la demande
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
@@ -41,6 +42,7 @@ function App() {
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/politique-de-confidentialite" element={<PrivacyPage />} />
                 <Route path="*" element={<div style={{ padding: '4rem', textAlign: 'center' }}><h1>404 — Page introuvable</h1></div>} />
               </Route>
 

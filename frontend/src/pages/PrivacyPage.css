@@ -1,0 +1,76 @@
+.privacy {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-xl);
+}
+
+.privacy__content {
+  max-width: 760px;
+}
+
+.privacy__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.privacy__updated {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.privacy__section {
+  margin-bottom: var(--spacing-md);
+}
+
+.privacy__section h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-accent);
+  display: inline-block;
+}
+
+.privacy__section p,
+.privacy__section li {
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+}
+
+.privacy__section ul {
+  padding-left: 1.5rem;
+}
+
+.privacy__section a {
+  color: var(--ocean);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.privacy__table th,
+.privacy__table td {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+
+.privacy__table thead th {
+  background: var(--color-bg-alt);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.privacy__table tbody tr:nth-child(even) {
+  background: var(--color-bg-alt);
+}

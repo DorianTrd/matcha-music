@@ -145,6 +145,19 @@
   color: #FFB703;
 }
 
+.footer__legal-link {
+  color: rgba(142, 202, 230, 0.75);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.footer__legal-link:hover {
+  color: #FFB703;
+}
+
 .footer__bottom-line {
   flex: 1;
   height: 1px;
