@@ -30,7 +30,7 @@ const AdminConcerts = () => {
   useEffect(() => { fetchConcerts() }, [])
 
   const generateSlug = (title) =>
-    title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+    title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
   const handleChange = (e) => {
     const updated = { ...form, [e.target.name]: e.target.value }

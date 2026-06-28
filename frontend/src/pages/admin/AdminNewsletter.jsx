@@ -250,7 +250,7 @@ export const AdminBlog = () => {
   }
   useEffect(() => { fetchPosts() }, [])
 
-  const genSlug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+  const genSlug = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
   const handleChange = (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value
