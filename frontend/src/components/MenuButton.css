@@ -81,11 +81,11 @@
 }
 
 .menu-btn--open .menu-btn__line--top {
-  transform: rotate(45deg) translate(4.5px, 4.5px);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 .menu-btn--open .menu-btn__line--bottom {
-  transform: rotate(-45deg) translate(4.5px, -4.5px);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
 /* =========================================================
