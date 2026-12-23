@@ -1,7 +1,4 @@
-const { XMLParser } = require('fast-xml-parser')
-
-const CACHE_TTL_MS = 60 * 60 * 1000 // 1h — évite de re-fetch le flux RSS à chaque visite
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' })
+const CACHE_TTL_MS = 60 * 60 * 1000
 
 let cache = { data: null, fetchedAt: 0 }
 
@@ -11,30 +8,38 @@ class YoutubeService {
       return cache.data
     }
 
-    const playlistId = process.env.YOUTUBE_PLAYLIST_ID
-    if (!playlistId) {
-      throw new Error('YOUTUBE_PLAYLIST_ID manquant dans les variables d\'environnement.')
+    const { YOUTUBE_PLAYLIST_ID: playlistId, YOUTUBE_API_KEY: key } = process.env
+    if (!playlistId || !key) {
+      throw new Error('YOUTUBE_PLAYLIST_ID ou YOUTUBE_API_KEY manquant.')
     }
 
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`)
-    if (!res.ok) {
-      throw new Error(`Flux YouTube indisponible (${res.status}).`)
-    }
+    const items = []
+    let pageToken = ''
+    do {
+      const params = new URLSearchParams({
+        part: 'snippet,contentDetails,status',
+        maxResults: '50',
+        playlistId,
+        key,
+        pageToken
+      })
+      const res = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?${params}`)
+      if (!res.ok) throw new Error(`API YouTube indisponible (${res.status}).`)
+      const page = await res.json()
+      items.push(...page.items)
+      pageToken = page.nextPageToken || ''
+    } while (pageToken)
 
-    const xml = await res.text()
-    const parsed = parser.parse(xml)
-    const entries = parsed?.feed?.entry
-    const list = Array.isArray(entries) ? entries : entries ? [entries] : []
-
-    const videos = list
-      .map(entry => ({
-        id: entry['yt:videoId'],
-        title: entry.title,
-        thumbnail: entry['media:group']?.['media:thumbnail']?.['@_url'] || null,
-        publishedAt: entry.published
+    const videos = items
+      .filter(item => item.status.privacyStatus === 'public')
+      .map(item => ({
+        id: item.contentDetails.videoId,
+        title: item.snippet.title,
+        thumbnail: item.snippet.thumbnails?.high?.url || null,
+        publishedAt: item.contentDetails.videoPublishedAt
       }))
-      .filter(video => video.id)
       .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+      .slice(0, 50)
 
     const data = { videos, playlistUrl: `https://youtube.com/playlist?list=${playlistId}` }
     cache = { data, fetchedAt: Date.now() }
